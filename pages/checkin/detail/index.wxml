@@ -1,0 +1,31 @@
+<view class="plain-screen">
+  <top-bar title="拜访详情" back="checkinRecords"></top-bar>
+  <empty-state loading="{{loading}}" error="{{error}}" bind:retry="load">
+    <view class="panel">
+      <view class="section-title"><text class="label">基础信息</text></view>
+      <view class="simple-row"><text>时间</text><text>{{detail.timeText}}</text></view>
+      <view class="simple-row"><text>类型</text><text>{{detail.typeText}}</text></view>
+      <view class="simple-row"><text>人员</text><text>{{detail.userText}}</text></view>
+      <view class="simple-row"><text>关联客户</text><text>{{detail.markerText}}</text></view>
+      <view class="simple-row"><text>关联任务</text><text>{{detail.taskText}}</text></view>
+    </view>
+    <view class="panel">
+      <view class="section-title"><text class="label">位置与备注</text></view>
+      <text class="detail-copy">{{detail.addressText}}</text>
+      <text class="detail-copy">{{detail.coordinateText}}</text>
+      <text class="detail-copy">{{detail.remarkText}}</text>
+    </view>
+    <view class="panel" wx:if="{{canShowMap}}">
+      <view class="section-title"><text class="label">拜访位置</text></view>
+      <map class="checkin-detail-map" latitude="{{mapLatitude}}" longitude="{{mapLongitude}}" scale="15" markers="{{markers}}"></map>
+    </view>
+    <view class="panel" wx:if="{{detail.photoList.length}}">
+      <view class="section-title"><text class="label">现场照片</text></view>
+      <view class="photo-grid">
+        <view wx:for="{{detail.photoList}}" wx:key="*this" class="photo-card">
+          <image src="{{item}}" mode="aspectFill"></image>
+        </view>
+      </view>
+    </view>
+  </empty-state>
+</view>

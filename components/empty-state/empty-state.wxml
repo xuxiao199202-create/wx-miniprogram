@@ -1,0 +1,12 @@
+<view class="state-box" wx:if="{{loading}}">
+  <view class="loader"></view>
+  <text>加载中</text>
+</view>
+<view class="state-box error" wx:elif="{{error}}">
+  <text>{{error}}</text>
+  <button bindtap="retry">重试</button>
+</view>
+<view class="state-box" wx:elif="{{empty}}">
+  <text>{{emptyText}}</text>
+</view>
+<slot wx:else></slot>

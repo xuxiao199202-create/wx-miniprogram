@@ -1,0 +1,83 @@
+.report-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.report-grid view {
+  width: 49%;
+  margin-bottom: 18rpx;
+  padding: 34rpx 20rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, .98);
+  box-shadow: 0 16rpx 44rpx rgba(56, 86, 145, .1);
+  text-align: center;
+}
+
+.report-grid text {
+  display: block;
+}
+
+.report-grid text:first-child {
+  color: #2474ff;
+  font-size: 44rpx;
+  font-weight: 900;
+}
+
+.report-grid text:last-child {
+  margin-top: 10rpx;
+  color: #7c8aa1;
+  font-size: 24rpx;
+}
+
+.report-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eef2f8;
+  font-size: 26rpx;
+}
+
+.report-row text:last-child {
+  color: #2474ff;
+  font-weight: 900;
+}
+
+.trend-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.trend-grid view {
+  width: 49%;
+  margin-bottom: 14rpx;
+  padding: 22rpx 12rpx;
+  border-radius: 22rpx;
+  background: #f6f9ff;
+  text-align: center;
+}
+
+.trend-grid text {
+  display: block;
+}
+
+.trend-grid text:first-child {
+  color: #17233f;
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.trend-grid text:nth-child(2) {
+  margin-top: 8rpx;
+  color: #2474ff;
+  font-size: 22rpx;
+  font-weight: 900;
+}
+
+.trend-grid text:last-child {
+  margin-top: 4rpx;
+  color: #8a96ad;
+  font-size: 20rpx;
+}

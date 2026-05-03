@@ -1,0 +1,21 @@
+<view class="tab-shell">
+  <view class="tab-panel">
+    <view
+      wx:for="{{list}}"
+      wx:key="pagePath"
+      class="tab-item {{item.itemClass}}"
+      data-index="{{index}}"
+      data-path="{{item.pagePath}}"
+      bindtap="switchTab"
+      bindtouchstart="touchStart"
+      bindtouchend="touchEnd"
+      bindtouchcancel="touchEnd"
+    >
+      <view class="tab-icon-wrap">
+        <image class="tab-icon" src="{{item.displayIcon}}" mode="aspectFit"></image>
+        <view class="tab-glow"></view>
+      </view>
+      <view class="tab-text">{{item.text}}</view>
+    </view>
+  </view>
+</view>

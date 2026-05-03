@@ -1,0 +1,61 @@
+<view class="school-page">
+  <view class="school-hero">
+    <top-bar title="合作学校" back="profile"></top-bar>
+    <view class="hero-copy">
+      <view class="hero-icon"><image src="/assets/icons/school.svg" mode="aspectFit"></image></view>
+      <view class="hero-text">
+        <text class="hero-title">合作学校</text>
+        <text class="hero-sub">现开放北京、山东 · 共 {{provinceCards[0].count + provinceCards[1].count}} 所学校</text>
+      </view>
+    </view>
+    <view class="province-row">
+      <button
+        wx:for="{{provinceCards}}"
+        wx:key="value"
+        class="province-pill {{item.activeClass}}"
+        data-province="{{item.value}}"
+        bindtap="setProvince"
+      >{{item.label}} {{item.count}}</button>
+    </view>
+  </view>
+
+  <view class="school-map-entry" bindtap="openMap">
+    <view class="entry-icon"><image src="/assets/icons/marker.svg" mode="aspectFit"></image></view>
+    <view class="entry-copy">
+      <text class="entry-title">查看学校地图</text>
+      <text class="entry-sub">在地图上查看所有合作学校位置</text>
+    </view>
+    <text class="entry-arrow">›</text>
+  </view>
+
+  <view class="search-card">
+    <view class="search-box">
+      <text class="search-icon">⌕</text>
+      <input value="{{keyword}}" placeholder="搜索学校名称" bindinput="setKeyword" confirm-type="search" bindconfirm="search" />
+    </view>
+  </view>
+
+  <view class="filter-card">
+    <picker class="filter-pill" mode="selector" range="{{districtOptions}}" range-key="label" bindchange="setDistrict">
+      <view>{{districtText}}</view>
+    </picker>
+    <picker class="filter-pill" mode="selector" range="{{stageOptions}}" range-key="label" bindchange="setStage">
+      <view>{{stageText}}</view>
+    </picker>
+  </view>
+
+  <empty-state loading="{{loading}}" error="{{error}}" empty="{{!schools.length}}" empty-text="暂无学校数据" bind:retry="load">
+    <view class="school-list">
+      <view wx:for="{{schools}}" wx:key="id" class="school-card" data-index="{{index}}" bindtap="open">
+        <view class="school-icon"><image src="/assets/icons/school.svg" mode="aspectFit"></image></view>
+        <view class="school-copy">
+          <text class="school-name">{{item.nameText}}</text>
+          <view class="school-tags">
+            <text>{{item.tagDistrict}}</text>
+            <text>{{item.tagStage}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </empty-state>
+</view>

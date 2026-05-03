@@ -1,0 +1,85 @@
+<view class="plain-screen">
+  <top-bar title="客户详情" back="markerList" action-text="编辑" bind:action="edit"></top-bar>
+  <empty-state loading="{{loading}}" error="{{error}}" bind:retry="load">
+    <view class="detail-hero">
+      <image class="detail-hero-bg" src="/assets/images-optimized/home-hero-campus.jpg" mode="aspectFill"></image>
+      <view class="detail-avatar-shell">
+        <image wx:if="{{hasPhoto}}" class="detail-photo" src="{{marker.firstPhoto}}" mode="aspectFill"></image>
+        <view wx:else class="detail-avatar">{{marker.avatarText}}</view>
+      </view>
+      <text class="title">{{marker.name}}</text>
+      <text class="badge">{{marker.typeText}}</text>
+      <text class="addr">{{marker.addressText}}</text>
+      <text class="small">{{marker.phoneText}} · {{visitCount}}次拜访</text>
+      <view class="hero-edit-btn" bindtap="edit">
+        <text class="hero-edit-icon">✎</text>
+        <text>编辑</text>
+      </view>
+    </view>
+
+    <view class="quick-actions">
+      <button bindtap="navigation">导航</button>
+      <button bindtap="callPhone">电话</button>
+      <button data-route="checkin" data-marker-id="{{marker.id}}" data-mode="visit" bindtap="go">拜访</button>
+      <button bindtap="remove">删除</button>
+    </view>
+
+    <view class="panel">
+      <view class="section-title"><text class="label">拜访记录</text></view>
+      <view wx:for="{{records}}" wx:key="id" class="record-card">
+        <text class="record-time">{{item.timeText}}</text>
+        <text class="record-badge">{{item.typeName || "记录"}}</text>
+        <text>拜访人：{{item.userName || "--"}}</text>
+        <text>拜访记录：{{item.remark || "--"}}</text>
+      </view>
+      <text wx:if="{{!records.length}}" class="muted">暂无拜访记录</text>
+    </view>
+
+    <view class="panel">
+      <view class="section-title"><text class="label">标签与分组</text></view>
+      <view class="tag-row">
+        <view wx:for="{{tags}}" wx:key="id" class="tag-manage-item">
+          <text class="tag custom-tag" style="color: {{item.color}}; background: {{item.color}}22;">{{item.displayName}}</text>
+          <text class="tag-remove" data-id="{{item.id}}" bindtap="removeTag">×</text>
+        </view>
+        <text wx:if="{{!tags.length}}" class="muted">暂无标签</text>
+      </view>
+      <view class="manage-row manage-row-end">
+        <button class="ghost-btn" data-field="showTagCreator" bindtap="toggleCreator">{{showTagCreator ? "收起添加" : "添加标签"}}</button>
+      </view>
+      <view wx:if="{{showTagCreator}}">
+        <view class="manage-row">
+          <input class="manage-input" value="{{newTagName}}" data-field="newTagName" placeholder="新建标签" bindinput="setField" />
+          <button class="manage-btn" bindtap="addTag">新增标签</button>
+        </view>
+        <view class="color-row">
+          <view wx:for="{{tagColorOptions}}" wx:key="color" class="color-chip {{newTagColor === item.color ? 'active' : ''}}" data-color="{{item.color}}" bindtap="chooseNewTagColor">
+            <text class="color-dot" style="background: {{item.color}};"></text>
+            <text>{{item.label}}</text>
+          </view>
+        </view>
+        <view class="tag-row">
+          <button wx:for="{{allTags}}" wx:key="id" class="tag picker-tag" style="color: {{item.color}}; background: {{item.color}}22;" data-id="{{item.id}}" bindtap="addTag">{{item.displayName}}</button>
+        </view>
+      </view>
+      <view class="section-title second"><text class="label">所属分组</text></view>
+      <view class="tag-row">
+        <text wx:for="{{groups}}" wx:key="id" class="tag warn">{{item.displayName}}</text>
+        <text wx:if="{{!groups.length}}" class="muted">暂无分组</text>
+      </view>
+      <view class="manage-row manage-row-end">
+        <button class="ghost-btn ghost-btn-left" data-field="showGroupCreator" bindtap="toggleCreator">{{showGroupCreator ? "收起添加" : "添加分组"}}</button>
+        <button class="ghost-btn" bindtap="clearGroup">清空分组</button>
+      </view>
+      <view wx:if="{{showGroupCreator}}">
+        <view class="manage-row">
+          <input class="manage-input" value="{{newGroupName}}" data-field="newGroupName" placeholder="新建分组" bindinput="setField" />
+          <button class="manage-btn" bindtap="addGroup">新增分组</button>
+        </view>
+        <view class="tag-row">
+          <button wx:for="{{allGroups}}" wx:key="id" class="tag warn picker-tag" data-id="{{item.id}}" bindtap="addGroup">{{item.displayName}}</button>
+        </view>
+      </view>
+    </view>
+  </empty-state>
+</view>

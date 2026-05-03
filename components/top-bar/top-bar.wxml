@@ -1,0 +1,6 @@
+<view class="top-bar" style="padding-right: {{capsuleRight}}rpx;">
+  <button class="back-btn" bindtap="goBack">‹</button>
+  <text class="top-title">{{title}}</text>
+  <button class="action-btn" wx:if="{{actionText}}" style="right: {{capsuleRight}}rpx;" bindtap="onAction">{{actionText}}</button>
+  <view class="action-placeholder" wx:else></view>
+</view>

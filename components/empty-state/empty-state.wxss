@@ -1,0 +1,42 @@
+.state-box {
+  min-height: 360rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #7c8aa1;
+  text-align: center;
+}
+
+.state-box.error {
+  color: #ff4f6d;
+}
+
+.state-box text {
+  margin-top: 22rpx;
+}
+
+.state-box button {
+  height: 76rpx;
+  margin-top: 22rpx;
+  padding: 0 34rpx;
+  border-radius: 999rpx;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2f8cff, #3f63ff);
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.loader {
+  width: 64rpx;
+  height: 64rpx;
+  border: 8rpx solid #dbe9ff;
+  border-top-color: #2474ff;
+  border-radius: 50%;
+  animation: spin .9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,53 @@
+<view class="plain-screen">
+  <top-bar title="路线规划" back="routes"></top-bar>
+  <empty-state loading="{{loading}}" error="" bind:retry="init">
+    <view class="map-card route-map">
+      <map class="map-view" latitude="{{currentPoint.latitude}}" longitude="{{currentPoint.longitude}}" markers="{{mapMarkerList}}" polyline="{{polyline}}" show-location bindtap="onMapTap"></map>
+      <view class="route-map-status">{{routeStatusText}}</view>
+    </view>
+
+    <view class="route-type-tabs">
+      <picker range="{{routeTypes}}" range-key="label" bindchange="setRouteType"><view>{{routeTypeText}}</view></picker>
+      <button bindtap="locate">定位当前位置</button>
+      <button bindtap="navigation">导航</button>
+    </view>
+
+    <view class="form-panel">
+      <view class="section-title"><text class="label">添加地点</text><button class="link" bindtap="addPoint">添加</button></view>
+      <view class="form-row"><text class="form-label">路线名称</text><input class="form-input" value="{{routeName}}" bindinput="setRouteName" /></view>
+      <view class="form-row"><text class="form-label">从标记添加</text><picker range="{{markers}}" range-key="name" bindchange="setMarker"><view class="form-picker">{{markerText}}</view></picker></view>
+      <view class="form-row"><text class="form-label">地点名称</text><input class="form-input" value="{{currentPoint.name}}" data-field="name" placeholder="点击地图选点后填写名称" bindinput="setPointField" /></view>
+      <view class="form-row"><text class="form-label">地址备注</text><input class="form-input" value="{{currentPoint.address}}" data-field="address" bindinput="setPointField" /></view>
+      <view class="info-grid">
+        <view class="info-cell"><text class="key">纬度</text>{{currentPoint.latitude}}</view>
+        <view class="info-cell"><text class="key">经度</text>{{currentPoint.longitude}}</view>
+      </view>
+    </view>
+
+    <view class="panel">
+      <view class="section-title"><text class="label">拓店顺序</text><text class="link">页面可直接截图</text></view>
+      <view class="route-metrics">
+        <view><text>{{distanceText}}</text><text>预计距离</text></view>
+        <view><text>{{totalTimeText}}分钟</text><text>预计时间</text></view>
+        <view><text>{{pointCount}}</text><text>地点数量</text></view>
+      </view>
+      <view class="sequence-list">
+        <view wx:for="{{points}}" wx:key="id" class="sequence-item">
+          <text class="order">{{item.orderText}}</text>
+          <view class="sequence-copy">
+            <text class="name">{{item.name}}</text>
+            <text class="desc">{{item.addressText}}</text>
+          </view>
+          <button data-index="{{index}}" data-offset="-1" disabled="{{item.isFirst}}" bindtap="movePoint">上移</button>
+          <button data-index="{{index}}" data-offset="1" disabled="{{item.isLast}}" bindtap="movePoint">下移</button>
+          <button class="danger" data-index="{{index}}" bindtap="removePoint">删除</button>
+        </view>
+      </view>
+      <view class="route-actions-grid">
+        <button class="ghost-btn action-half" disabled="{{optimizing}}" bindtap="optimize">{{optimizeText}}</button>
+        <button class="ghost-btn action-half action-even" bindtap="navigation">导航</button>
+        <button class="primary-btn action-full" disabled="{{saving}}" bindtap="save">{{saveText}}</button>
+      </view>
+    </view>
+  </empty-state>
+</view>

@@ -1,0 +1,7 @@
+<view class="plain-screen">
+  <top-bar title="帮助中心" back="profile"></top-bar>
+  <view class="panel">
+    <view class="section-title"><text class="label">使用说明</text></view>
+    <text class="muted">小程序版保留首页、地图标记、任务、路线规划、打卡、团队、报表等核心功能。地图导航使用微信原生 openLocation 打开用户地图能力。</text>
+  </view>
+</view>

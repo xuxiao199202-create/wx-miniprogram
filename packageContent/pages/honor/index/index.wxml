@@ -1,0 +1,91 @@
+<view class="plain-screen honor-screen">
+  <top-bar title="喜报助手" back="home"></top-bar>
+
+  <view class="honor-card honor-hero">
+    <view class="honor-copy">
+      <text class="hero-kicker">天学网魔力营定制</text>
+      <text class="honor-title">喜报助手</text>
+      <text class="honor-sub">统一模板生成喜报海报和朋友圈分享图，适合门店快速发布。</text>
+    </view>
+    <view class="honor-mark">
+      <text>喜</text>
+    </view>
+  </view>
+
+  <view class="mode-tabs honor-card">
+    <button class="mode-tab {{posterActiveClass}}" data-mode="poster" bindtap="setMode">
+      <text>喜报海报</text>
+      <text>上传照片后生成</text>
+    </button>
+    <button class="mode-tab {{shareActiveClass}}" data-mode="share" bindtap="setMode">
+      <text>朋友圈分享</text>
+      <text>输入文案后生成</text>
+    </button>
+  </view>
+
+  <view wx:if="{{showPoster}}" class="honor-card maker-card">
+    <view class="section-title"><text class="label">海报预览</text><text class="link">上传照片后可拖动调整</text></view>
+    <view class="preview-shell">
+      <view class="preview-wrap poster-preview" style="width: {{displayWidth}}px; height: {{displayHeight}}px;">
+        <canvas type="2d" id="posterCanvas" class="preview-canvas" style="width: {{displayWidth}}px; height: {{displayHeight}}px;" bindtouchstart="startDrag" bindtouchmove="moveDrag" bindtouchend="endDrag"></canvas>
+      </view>
+    </view>
+
+    <view class="control-panel">
+      <view class="section-title small"><text class="label">编辑参数</text></view>
+      <view class="control-row">
+        <view class="control-head"><text>缩放</text><text>{{scalePercent}}%</text></view>
+        <slider min="50" max="200" value="{{scalePercent}}" activeColor="#2f8cff" backgroundColor="#dce8ff" block-size="18" bindchanging="setScale" bindchange="setScale"></slider>
+      </view>
+      <view class="control-row">
+        <view class="control-head"><text>水平位置</text><text>{{poster.offsetX}}</text></view>
+        <slider min="-150" max="150" value="{{poster.offsetX}}" activeColor="#2f8cff" backgroundColor="#dce8ff" block-size="18" data-field="offsetX" bindchanging="setPosterOffset" bindchange="setPosterOffset"></slider>
+      </view>
+      <view class="control-row">
+        <view class="control-head"><text>垂直位置</text><text>{{poster.offsetY}}</text></view>
+        <slider min="-100" max="100" value="{{poster.offsetY}}" activeColor="#2f8cff" backgroundColor="#dce8ff" block-size="18" data-field="offsetY" bindchanging="setPosterOffset" bindchange="setPosterOffset"></slider>
+      </view>
+      <view class="control-row">
+        <view class="control-head"><text>第一行文字大小</text><text>{{poster.text1Size}}px</text></view>
+        <slider min="20" max="60" value="{{poster.text1Size}}" activeColor="#2f8cff" backgroundColor="#dce8ff" block-size="18" data-field="text1Size" bindchanging="setPosterTextSize" bindchange="setPosterTextSize"></slider>
+      </view>
+      <view class="control-row">
+        <view class="control-head"><text>第二行文字大小</text><text>{{poster.text2Size}}px</text></view>
+        <slider min="20" max="60" value="{{poster.text2Size}}" activeColor="#2f8cff" backgroundColor="#dce8ff" block-size="18" data-field="text2Size" bindchanging="setPosterTextSize" bindchange="setPosterTextSize"></slider>
+      </view>
+      <view class="field-card">
+        <text class="field-label">海报文字</text>
+        <input class="field-input" value="{{poster.line1}}" data-field="line1" placeholder="第一行文字" bindinput="setPosterText" />
+        <input class="field-input" value="{{poster.line2}}" data-field="line2" placeholder="第二行文字" bindinput="setPosterText" />
+      </view>
+    </view>
+
+    <view class="action-row">
+      <button class="ghost-btn action-btn" bindtap="choosePosterPhoto">上传照片</button>
+      <button class="primary-btn action-btn" loading="{{saving}}" disabled="{{saving}}" bindtap="savePoster">保存海报</button>
+    </view>
+    <text class="tips">提示：拖动预览图可调整照片位置，滑块可缩放和调整文字大小。</text>
+  </view>
+
+  <view wx:if="{{showShare}}" class="honor-card maker-card">
+    <view class="section-title"><text class="label">分享图预览</text><text class="link">日期自动生成</text></view>
+    <view class="preview-shell">
+      <view class="preview-wrap share-preview" style="width: {{displayWidth}}px; height: {{displayHeight}}px;">
+        <canvas type="2d" id="shareCanvas" class="preview-canvas" style="width: {{displayWidth}}px; height: {{displayHeight}}px;"></canvas>
+      </view>
+    </view>
+
+    <view class="control-panel">
+      <view class="section-title small"><text class="label">编辑文案</text></view>
+      <view class="field-card">
+        <text class="field-label">分享文案</text>
+        <textarea class="content-input" value="{{share.content}}" maxlength="500" placeholder="在此输入分享文案..." bindinput="setShareContent"></textarea>
+      </view>
+    </view>
+
+    <view class="action-row">
+      <button class="primary-btn action-btn full" loading="{{saving}}" disabled="{{saving}}" bindtap="saveShare">保存分享图</button>
+    </view>
+    <text class="tips">提示：左上角日历自动显示今日日期，文案请在下方编辑。</text>
+  </view>
+</view>

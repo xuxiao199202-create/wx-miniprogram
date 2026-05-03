@@ -1,0 +1,92 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/login/index",
+    "pages/map/index/index",
+    "pages/markers/list/index",
+    "pages/markers/tags/index",
+    "pages/markers/groups/index",
+    "pages/markers/edit/index",
+    "pages/markers/detail/index",
+    "pages/tasks/list/index",
+    "pages/tasks/assign/index",
+    "pages/tasks/edit/index",
+    "pages/tasks/detail/index",
+    "pages/checkin/index/index",
+    "pages/checkin/detail/index",
+    "pages/checkin/records/index",
+    "pages/routes/list/index",
+    "pages/routes/edit/index",
+    "pages/routes/plan/index",
+    "pages/routes/detail/index",
+    "pages/profile/index/index",
+    "pages/settings/index/index",
+    "pages/reports/index/index",
+    "pages/attendance/index/index",
+    "pages/teams/index/index",
+    "pages/track/index/index",
+    "pages/track/detail/index",
+    "pages/help/index/index",
+    "pages/about/index/index"
+  ],
+  "subPackages": [
+    {
+      "root": "packageContent",
+      "name": "content",
+      "pages": [
+        "pages/schools/index/index",
+        "pages/schools/map/index",
+        "pages/markers/nearby/index",
+        "pages/honor/index/index",
+        "pages/daily-quote/index/index"
+      ]
+    }
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#f4f8ff",
+    "navigationBarTitleText": "AI+盟助手",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#7b8498",
+    "selectedColor": "#1977ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/map/index/index",
+        "text": "地图"
+      },
+      {
+        "pagePath": "pages/tasks/list/index",
+        "text": "任务"
+      },
+      {
+        "pagePath": "pages/routes/list/index",
+        "text": "路线"
+      },
+      {
+        "pagePath": "pages/profile/index/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于地图定位、打卡和路线导航"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,90 @@
+<view class="screen home-screen">
+  <empty-state loading="{{loading}}" error="{{error}}" bind:retry="load">
+    <view class="home-hero">
+      <image class="home-hero-bg" src="/assets/images-optimized/home-hero-campus.jpg" mode="aspectFill"></image>
+      <view>
+        <text class="hello">{{helloText}}</text>
+        <text class="hero-title">+盟助手</text>
+        <text class="hero-sub">高效拓客 · 拜访 · 数据驱动</text>
+      </view>
+    </view>
+
+    <view class="stat-grid">
+      <button wx:for="{{stats}}" wx:key="label" class="stat-card {{item.tone}}" data-route="{{item.route}}" bindtap="go">
+        <text class="stat-badge">{{item.value}}</text>
+        <view class="stat-icon"><image src="{{item.icon}}" mode="aspectFit"></image></view>
+        <view class="stat-copy">
+          <text>{{item.label}}</text>
+          <text>查看{{item.label}}</text>
+        </view>
+      </button>
+    </view>
+
+    <view class="quote-card" bindtap="openQuote">
+      <image class="quote-bg" src="/assets/images-optimized/home-quote-route-card.jpg" mode="aspectFill"></image>
+      <view class="home-section-title">
+        <text class="label">每日一签</text>
+        <button class="link" catchtap="refreshQuote">换一签 ›</button>
+      </view>
+      <text class="quote">{{dailyQuote.cn}}</text>
+      <text class="quote-en">{{dailyQuote.en}}</text>
+      <text class="quote-foot">点击生成今日签图 · 天学网魔力营</text>
+    </view>
+
+    <view class="quote-card honor-card" data-route="honor" bindtap="go">
+      <image class="quote-bg" src="/assets/images-optimized/home-hero-campus.jpg" mode="aspectFill"></image>
+      <view class="home-section-title">
+        <text class="label">喜报助手</text>
+        <button class="link" data-route="honor" bindtap="go">去制作 ›</button>
+      </view>
+      <text class="quote">一键生成喜报海报与朋友圈分享图。</text>
+      <text class="quote-foot">天学网AI魔力营 · 品牌素材快速制作</text>
+    </view>
+
+    <view class="home-panel punch-panel">
+      <view class="home-section-title punch-title">
+        <view class="title-copy">
+          <text class="label">今日打卡</text>
+          <text class="time">{{dateTime}}</text>
+        </view>
+        <button class="link" data-route="checkin" bindtap="go">查看详情 ›</button>
+      </view>
+      <view class="punch-row">
+        <view><text>已签到</text><text class="num">{{checkin.signinText}}</text></view>
+        <button class="circle-action" bindtap="quickCheck">
+          <text class="ring"></text>
+          <text class="ring delay"></text>
+          <text class="radar-sweep"></text>
+          <text class="radar-label">{{checkin.actionText}}</text>
+        </button>
+        <view><text>已拜访</text><text class="num">{{checkin.visitText}}</text></view>
+      </view>
+    </view>
+
+    <view class="home-panel">
+      <view class="home-section-title">
+        <text class="label">待拜访客户</text>
+        <button class="link" data-route="markerList" bindtap="go">查看全部 ›</button>
+      </view>
+      <view wx:for="{{markers}}" wx:key="id" class="mini-row" data-id="{{item.id}}" bindtap="openMarker">
+        <text class="avatar">{{index + 1}}</text>
+        <view>
+          <text class="home-row-name">{{item.name}}</text>
+          <text class="home-row-desc">{{item.addressText}}</text>
+        </view>
+        <text class="meta">{{item.visitText}}次</text>
+      </view>
+    </view>
+
+    <view class="home-panel">
+      <view class="home-section-title">
+        <text class="label">近期任务</text>
+        <button class="link" data-route="tasks" bindtap="go">查看全部 ›</button>
+      </view>
+      <view wx:for="{{tasks}}" wx:key="id" class="task-mini" data-id="{{item.id}}" bindtap="openTask">
+        <text>{{item.title}}</text>
+        <text>{{item.statusText}}</text>
+      </view>
+    </view>
+  </empty-state>
+</view>

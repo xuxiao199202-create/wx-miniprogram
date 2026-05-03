@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="tone" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#d9edf5"/>
+      <stop offset=".45" stop-color="#e4b39d"/>
+      <stop offset="1" stop-color="#886459"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#8797a1"/>
+      <stop offset="1" stop-color="#47565d"/>
+    </linearGradient>
+    <filter id="haze">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="360" fill="url(#tone)"/>
+  <path d="M0 245 C94 160 174 116 284 148 C384 176 444 114 540 76 C654 32 740 88 820 120 C954 174 1024 104 1200 78 L1200 360 L0 360 Z" fill="#9b7463" opacity=".82"/>
+  <path d="M0 282 C108 208 214 220 338 246 C448 270 548 216 682 186 C834 152 980 212 1200 174 L1200 360 L0 360 Z" fill="#6e5149" opacity=".78"/>
+  <path d="M0 210 C76 152 144 120 220 136 C154 180 102 220 54 278 L0 302 Z" fill="#b78c78" opacity=".72"/>
+  <path d="M1200 96 C1128 154 1080 200 1056 290 L1200 360 Z" fill="#5d4642" opacity=".78"/>
+  <path d="M548 360 C566 294 578 246 594 204 C610 164 638 140 676 124 C642 178 620 236 628 360 Z" fill="url(#road)"/>
+  <path d="M598 360 C604 284 612 220 638 148" stroke="#f5f2df" stroke-width="8" stroke-dasharray="24 26" opacity=".82"/>
+  <path d="M548 360 C566 294 578 246 594 204 C610 164 638 140 676 124" fill="none" stroke="#23313a" stroke-width="2" opacity=".22"/>
+  <g opacity=".32" filter="url(#haze)">
+    <rect y="0" width="1200" height="160" fill="#eef7fb"/>
+  </g>
+  <rect width="1200" height="360" fill="#eef6ff" opacity=".18"/>
+</svg>

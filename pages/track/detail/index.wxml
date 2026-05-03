@@ -1,0 +1,30 @@
+<view class="plain-screen">
+  <top-bar title="轨迹详情" back="track"></top-bar>
+  <empty-state loading="{{loading}}" error="{{error}}" bind:retry="load">
+    <view class="panel track-hero-card">
+      <text class="track-title">{{detail.titleText}}</text>
+      <text class="track-address">{{detail.addressText}}</text>
+      <view class="report-grid detail-grid">
+        <view wx:for="{{cards}}" wx:key="label"><text>{{item.value}}</text><text>{{item.label}}</text></view>
+      </view>
+      <view class="simple-row"><text>开始时间</text><text>{{detail.startTimeText}}</text></view>
+      <view class="simple-row"><text>结束时间</text><text>{{detail.endTimeText}}</text></view>
+      <button class="danger-btn track-delete-btn" bindtap="removeTrack">删除轨迹</button>
+    </view>
+    <view class="panel" wx:if="{{canShowMap}}">
+      <view class="section-title"><text class="label">轨迹地图</text></view>
+      <map class="track-map" latitude="{{mapLatitude}}" longitude="{{mapLongitude}}" scale="14" markers="{{markers}}" polyline="{{polyline}}"></map>
+    </view>
+    <view class="panel">
+      <view class="section-title"><text class="label">轨迹点</text><text class="link">{{detail.pointCountText}}</text></view>
+      <view wx:for="{{points}}" wx:key="id" class="point-row">
+        <text class="point-index">{{item.indexText}}</text>
+        <view>
+          <text>{{item.addressText}}</text>
+          <text>{{item.timeText}} · {{item.coordinateText}}</text>
+        </view>
+      </view>
+      <text wx:if="{{!points.length}}" class="muted">暂无轨迹点明细</text>
+    </view>
+  </empty-state>
+</view>

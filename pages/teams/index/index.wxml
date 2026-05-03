@@ -1,0 +1,38 @@
+<view class="plain-screen">
+  <top-bar title="团队管理" back="profile" action-text="新增" bind:action="openCreate"></top-bar>
+  <empty-state loading="{{loading}}" error="{{error}}" empty="{{!teams.length}}" empty-text="暂无团队" bind:retry="load">
+    <view class="filter-line">
+      <picker class="filter-pill filter-last" range="{{modeOptions}}" bindchange="setMode"><view>{{modeText}}</view></picker>
+    </view>
+    <view class="report-grid team-summary">
+      <view wx:for="{{summary}}" wx:key="label"><text>{{item.value}}</text><text>{{item.label}}</text></view>
+    </view>
+    <view class="card-list">
+      <view wx:for="{{teams}}" wx:key="id" class="simple-card">
+        <text class="card-icon">队</text>
+        <view data-id="{{item.id}}" bindtap="openMembers"><text class="name">{{item.nameText}}</text><text class="desc">{{item.descText}}</text><text class="desc">负责人：{{item.leaderText}}　成员：{{item.memberCountText}}</text></view>
+        <text class="tag">{{item.statusText}}</text>
+        <button class="mini-edit" data-id="{{item.id}}" bindtap="openEdit">编辑</button>
+        <button class="danger-mini" data-id="{{item.id}}" bindtap="removeTeam">删除</button>
+      </view>
+    </view>
+    <view wx:if="{{selectedTeam}}" class="panel">
+      <view class="section-title"><text class="label">{{selectedTeam.nameText}} 成员</text><button class="link" bindtap="addMember">添加成员</button></view>
+      <view wx:for="{{members}}" wx:key="userId" class="simple-row member-row">
+        <text>{{item.nameText}}</text>
+        <button class="role-btn" data-user-id="{{item.memberUserId}}" bindtap="changeRole">{{item.roleText}}</button>
+        <button class="danger-mini" data-user-id="{{item.memberUserId}}" bindtap="removeMember">移除</button>
+      </view>
+      <text wx:if="{{!members.length}}" class="muted">暂无成员</text>
+    </view>
+  </empty-state>
+
+  <view class="editor-mask" wx:if="{{showEditor}}">
+    <view class="editor-card">
+      <view class="section-title"><text class="label">{{editorTitle}}</text><text class="link" bindtap="closeEditor">关闭</text></view>
+      <view class="form-row"><text class="form-label">团队名称</text><input class="form-input" value="{{form.name}}" data-field="name" placeholder="请输入团队名称" bindinput="setField" /></view>
+      <view class="form-row"><text class="form-label">团队描述</text><textarea class="form-input textarea" value="{{form.description}}" data-field="description" placeholder="请输入团队描述" bindinput="setField"></textarea></view>
+      <button class="primary-btn" disabled="{{saving}}" bindtap="submitTeam">{{saveText}}</button>
+    </view>
+  </view>
+</view>

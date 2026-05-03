@@ -1,0 +1,148 @@
+.school-map-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(70, 133, 255, .18), transparent 34%),
+    linear-gradient(180deg, #edf5ff 0%, #f8faff 42%, #f5f7fb 100%);
+}
+
+.map-head {
+  padding: 8rpx 28rpx 22rpx;
+}
+
+.head-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 64rpx;
+  padding: 0 24rpx;
+  border-radius: 999rpx;
+  color: #ffffff;
+  background: linear-gradient(135deg, #5e7bff, #7f5dff);
+  box-shadow: 0 16rpx 34rpx rgba(96, 100, 255, .24);
+  font-size: 24rpx;
+  font-weight: 900;
+}
+
+.picker-row {
+  display: flex;
+  margin-top: 18rpx;
+}
+
+.picker-pill {
+  width: 100%;
+  min-width: 0;
+  height: 82rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24rpx;
+  color: #21324d;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 14rpx 32rpx rgba(54, 91, 166, .10);
+  font-size: 26rpx;
+  font-weight: 900;
+}
+
+.province-row {
+  display: flex;
+  margin-top: 18rpx;
+}
+
+.province-pill {
+  flex: 1;
+  height: 72rpx;
+  border-radius: 999rpx;
+  color: #21324d;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 14rpx 32rpx rgba(54, 91, 166, .10);
+  font-size: 26rpx;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.province-pill + .province-pill {
+  margin-left: 18rpx;
+}
+
+.province-pill.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #5e7bff, #7f5dff);
+  box-shadow: 0 14rpx 34rpx rgba(96, 100, 255, .24);
+}
+
+.school-map {
+  width: calc(100vw - 56rpx);
+  height: 760rpx;
+  margin: 0 28rpx;
+  overflow: hidden;
+  border-radius: 34rpx;
+  box-shadow: 0 24rpx 64rpx rgba(51, 81, 142, .18);
+}
+
+.school-sheet {
+  display: flex;
+  align-items: center;
+  margin: 22rpx 28rpx 0;
+  padding: 22rpx;
+  border: 1rpx solid rgba(228, 236, 255, .96);
+  border-radius: 30rpx;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 18rpx 44rpx rgba(56, 86, 145, .10);
+}
+
+.sheet-icon {
+  width: 86rpx;
+  height: 86rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #f3efff, #eef6ff);
+}
+
+.sheet-icon image {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.sheet-copy {
+  flex: 1;
+  min-width: 0;
+  margin: 0 18rpx;
+}
+
+.sheet-title,
+.sheet-tags,
+.sheet-address {
+  display: block;
+}
+
+.sheet-title {
+  color: #17233f;
+  font-size: 29rpx;
+  font-weight: 900;
+}
+
+.sheet-tags {
+  margin-top: 8rpx;
+  color: #667997;
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.sheet-address {
+  margin-top: 6rpx;
+  color: #8b98ac;
+  font-size: 22rpx;
+}
+
+.sheet-nav {
+  width: 122rpx;
+  height: 68rpx;
+  border-radius: 999rpx;
+  color: #ffffff;
+  background: linear-gradient(135deg, #5e7bff, #7f5dff);
+  box-shadow: 0 12rpx 28rpx rgba(96, 100, 255, .22);
+  font-size: 24rpx;
+  font-weight: 900;
+  line-height: 1.2;
+}

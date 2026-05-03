@@ -1,0 +1,44 @@
+<view class="plain-screen">
+  <top-bar title="任务分配中心" back="profile"></top-bar>
+  <view class="search-line">
+    <input value="{{title}}" placeholder="搜索任务标题、关联客户" bindinput="setTitle" confirm-type="search" bindconfirm="search" />
+    <button bindtap="search">搜索</button>
+  </view>
+  <view class="filter-line">
+    <picker class="filter-pill" range="{{viewModeOptions}}" bindchange="setViewMode"><view>{{viewModeText}}</view></picker>
+    <picker class="filter-pill filter-last" range="{{teamOptions}}" bindchange="setTeam"><view>{{teamText}}</view></picker>
+  </view>
+  <view class="filter-line">
+    <picker class="filter-pill" range="{{tagOptions}}" bindchange="setTag"><view>{{tagText}}</view></picker>
+    <picker class="filter-pill filter-last" range="{{groupOptions}}" bindchange="setGroup"><view>{{groupText}}</view></picker>
+  </view>
+  <view class="panel">
+    <view class="section-title"><text class="label">分配设置</text></view>
+    <view class="simple-row">
+      <text>成员范围</text>
+      <picker range="{{memberTeamOptions}}" bindchange="setMemberTeam"><view class="picker-link">{{memberTeamText}}</view></picker>
+    </view>
+    <view class="simple-row">
+      <text>目标成员</text>
+      <text class="picker-link" bindtap="chooseUsers">{{selectedUserText}}</text>
+    </view>
+    <button class="ghost-btn assign-clear-btn" bindtap="clearUsers">清空成员</button>
+    <button class="primary-btn" disabled="{{saving}}" bindtap="submit">{{savingText}}</button>
+  </view>
+  <empty-state loading="{{loading}}" error="{{error}}" empty="{{!tasks.length}}" empty-text="暂无任务" bind:retry="load">
+    <view class="batch-bar assign-batch">
+      <view class="select-dot {{selectionClass}}" bindtap="toggleAll"></view>
+      <text>已选 {{selectedIds.length}} / {{visibleCount}}</text>
+    </view>
+    <view class="card-list">
+      <view wx:for="{{tasks}}" wx:key="id" wx:if="{{!item.hidden}}" class="simple-card assign-card">
+        <view class="select-dot {{item.selectedClass}}" data-id="{{item.id}}" bindtap="toggleItem"></view>
+        <view class="assign-main" data-id="{{item.id}}" bindtap="toggleItem">
+          <text class="name">{{item.titleText}}</text>
+          <text class="desc">{{item.markerText}}</text>
+          <text class="desc">{{item.statusText}} · {{item.ownerText}}</text>
+        </view>
+      </view>
+    </view>
+  </empty-state>
+</view>

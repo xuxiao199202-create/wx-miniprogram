@@ -1,0 +1,17 @@
+.record-row {
+  display: block;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eef2f8;
+  color: #657188;
+  font-size: 24rpx;
+}
+
+.record-row text {
+  display: block;
+  margin-top: 8rpx;
+}
+
+.record-row text:first-child {
+  color: #17233f;
+  font-weight: 900;
+}

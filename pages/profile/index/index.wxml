@@ -1,0 +1,51 @@
+<view class="profile-page">
+  <empty-state loading="{{loading}}" error="{{error}}" bind:retry="load">
+    <view class="profile-hero">
+      <image class="profile-hero-bg" src="/assets/images-optimized/profile-hero-tech-landscape.jpg" mode="aspectFill"></image>
+      <view class="avatar">{{user.avatarText}}</view>
+      <text class="name">{{user.displayName}}<text>{{user.roleText}}</text></text>
+      <text class="contact">{{user.contactText}}</text>
+    </view>
+
+    <view class="vip-card">
+      <text class="custom-title">天学网魔力营</text>
+    </view>
+
+    <view class="panel profile-data">
+      <view class="section-title"><text class="label">我的数据</text></view>
+      <view class="data-row">
+        <view wx:for="{{stats}}" wx:key="label"><text>{{item.value}}</text><text>{{item.label}}</text></view>
+      </view>
+    </view>
+
+    <view class="menu-section">
+      <text class="menu-title">常用功能</text>
+      <view class="menu-grid colorful">
+        <button wx:for="{{commonMenus}}" wx:key="route" class="{{item.color}}" data-route="{{item.route}}" bindtap="go"><view class="menu-icon"><image src="{{item.icon}}" mode="aspectFit"></image></view><text>{{item.label}}</text></button>
+      </view>
+    </view>
+
+    <view class="menu-section">
+      <text class="menu-title">管理中心</text>
+      <view class="menu-grid">
+        <button wx:for="{{manageMenus}}" wx:key="route" data-route="{{item.route}}" bindtap="go"><view class="menu-icon"><image src="{{item.icon}}" mode="aspectFit"></image></view><text>{{item.label}}</text></button>
+      </view>
+    </view>
+
+    <view class="menu-section">
+      <text class="menu-title">更多工具</text>
+      <view class="menu-grid">
+        <button wx:for="{{toolMenus}}" wx:key="route" data-route="{{item.route}}" bindtap="go"><view class="menu-icon"><image src="{{item.icon}}" mode="aspectFit"></image></view><text>{{item.label}}</text></button>
+      </view>
+    </view>
+
+    <view class="menu-section">
+      <text class="menu-title">2.0 工作台</text>
+      <view class="menu-grid">
+        <button wx:for="{{featureMenus}}" wx:key="route" data-route="{{item.route}}" bindtap="go"><view class="menu-icon"><image src="{{item.icon}}" mode="aspectFit"></image></view><text>{{item.label}}</text></button>
+      </view>
+    </view>
+
+    <button class="logout-btn" bindtap="logout">{{logoutText}}</button>
+  </empty-state>
+</view>

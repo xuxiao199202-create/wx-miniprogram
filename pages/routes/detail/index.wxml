@@ -1,0 +1,35 @@
+<view class="plain-screen">
+  <top-bar title="路线详情" back="routes" action-text="修改" bind:action="edit"></top-bar>
+  <empty-state loading="{{loading}}" error="{{error}}" bind:retry="load">
+    <view class="map-card route-map">
+      <map class="map-view" latitude="{{centerLatitude}}" longitude="{{centerLongitude}}" markers="{{markers}}" polyline="{{polyline}}" show-location></map>
+      <view class="route-map-status">{{routing ? "路线计算中..." : routeHint}}</view>
+    </view>
+
+    <view class="panel">
+      <view class="section-title"><text class="label">{{route.routeNameText}}</text><button class="link" bindtap="navigation">高德导航</button></view>
+      <view class="info-grid">
+        <view wx:for="{{metrics}}" wx:key="key" class="info-cell"><text class="key">{{item.key}}</text>{{item.value}}</view>
+      </view>
+      <view class="route-detail-actions">
+        <button class="primary-btn action-half" disabled="{{saving}}" bindtap="navigation">导航去这里</button>
+        <button class="ghost-btn action-half action-even" disabled="{{saving}}" data-status="2" bindtap="updateStatus">开始</button>
+        <button class="ghost-btn action-half" disabled="{{saving}}" data-status="3" bindtap="updateStatus">完成</button>
+        <button class="danger-btn action-half action-even" disabled="{{saving}}" bindtap="remove">删除</button>
+      </view>
+    </view>
+
+    <view class="panel">
+      <view class="section-title"><text class="label">拓店顺序</text><text class="link">页面可直接截图</text></view>
+      <view class="sequence-list">
+        <view wx:for="{{points}}" wx:key="id" class="sequence-item">
+          <text class="order">{{index + 1}}</text>
+          <view class="sequence-copy">
+            <text class="name">{{item.name}}</text>
+            <text class="desc">{{item.longitude}}, {{item.latitude}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </empty-state>
+</view>

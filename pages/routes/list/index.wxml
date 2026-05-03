@@ -1,0 +1,65 @@
+<view class="plain-screen">
+  <top-bar title="路线列表" back="map" action-text="{{headActionText}}" bind:action="onHeadAction"></top-bar>
+
+  <view class="filter-line">
+    <picker range="{{scopeOptions}}" range-key="label" bindchange="setScope"><view class="filter-pill">{{scopeText}}</view></picker>
+    <picker range="{{typeOptions}}" range-key="label" bindchange="setType"><view class="filter-pill">{{typeText}}</view></picker>
+    <picker class="filter-last" range="{{statusOptions}}" range-key="label" bindchange="setStatus"><view class="filter-pill">{{statusText}}</view></picker>
+  </view>
+
+  <view class="action-grid" wx:if="{{!batchMode}}">
+    <button data-route="routePlan" bindtap="go"><text class="icon green">＋</text><text>路线规划</text></button>
+    <button data-route="routeCreate" bindtap="go"><text class="icon blue">⇄</text><text>快速新增</text></button>
+    <button bindtap="toggleBatch"><text class="icon orange">□</text><text>批量处理</text></button>
+    <button data-route="markerList" bindtap="go"><text class="icon violet">⌖</text><text>选标记</text></button>
+  </view>
+
+  <view class="batch-bar" wx:else>
+    <view class="select-dot {{allSelected ? 'active' : ''}}" bindtap="toggleAll"></view>
+    <text>全选 ({{selectedIds.length}}/{{routes.length}})</text>
+    <button class="batch-cancel" bindtap="toggleBatch">取消</button>
+  </view>
+
+  <empty-state loading="{{loading}}" error="{{error}}" empty="{{!routes.length}}" empty-text="暂无路线" bind:retry="load">
+    <view class="route-list">
+      <view wx:for="{{routes}}" wx:key="id" class="route-card {{item.selectedClass}}">
+        <view wx:if="{{batchMode}}" class="select-dot card-select-dot {{item.selectedClass}}" data-id="{{item.id}}" bindtap="toggleItem"></view>
+        <view class="route-main" data-id="{{item.id}}" bindtap="open">
+          <text class="route-avatar">⇄</text>
+          <view class="route-copy">
+            <view class="route-title-line"><text class="name">{{item.routeNameText}}</text><text class="route-status">{{item.statusText}}</text></view>
+            <text class="desc">{{item.pointText}}</text>
+            <view class="tag-row">
+              <text class="tag">{{item.typeText}}</text>
+              <text class="tag warn">{{item.waypointCountText}}</text>
+              <text class="tag">{{item.createdText}}</text>
+            </view>
+            <text class="desc">{{item.distanceText}} · {{item.totalTimeText}}分钟</text>
+          </view>
+        </view>
+        <view class="route-actions" wx:if="{{!batchMode}}">
+          <button data-id="{{item.id}}" data-route="routeDetail" bindtap="go">详情</button>
+          <button data-id="{{item.id}}" data-route="routePlan" bindtap="go">修改</button>
+          <button data-id="{{item.id}}" data-status="2" bindtap="updateStatus">开始</button>
+          <button data-id="{{item.id}}" data-status="3" bindtap="updateStatus">完成</button>
+          <button class="danger" data-id="{{item.id}}" bindtap="removeRoutes">删除</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="pager-bar">
+      <text>第 {{pageNum}} 页，每页 {{pageSize}} 条{{total ? "，共 " + total + " 条" : ""}}</text>
+      <view class="pager-actions">
+        <button disabled="{{pageNum <= 1 || loading}}" bindtap="prevPage">上一页</button>
+        <button class="pager-last" disabled="{{!hasMore || loading}}" bindtap="nextPage">下一页</button>
+      </view>
+    </view>
+  </empty-state>
+
+  <view class="bottom-action-bar" wx:if="{{batchMode}}">
+    <button disabled="{{saving}}" data-status="2" bindtap="updateStatus">开始</button>
+    <button disabled="{{saving}}" data-status="3" bindtap="updateStatus">完成</button>
+    <button data-route="routePlan" bindtap="go">规划</button>
+    <button class="danger bar-last" disabled="{{saving}}" bindtap="removeRoutes">删除</button>
+  </view>
+</view>

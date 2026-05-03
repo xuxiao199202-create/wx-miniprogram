@@ -1,0 +1,16 @@
+<view class="plain-screen">
+  <top-bar title="{{id ? '修改路线' : '新建路线'}}" back="routes"></top-bar>
+  <view class="form-panel">
+    <view class="section-title"><text class="label">路线信息</text></view>
+    <view class="form-row"><text class="form-label">路线名</text><input class="form-input" value="{{form.routeName}}" data-field="routeName" bindinput="setField" /></view>
+    <view class="form-row"><text class="form-label">类型</text><picker range="{{routeTypes}}" range-key="label" bindchange="setRouteType"><view class="form-picker">{{routeTypeText}}</view></picker></view>
+    <view class="form-row"><text class="form-label">起点</text><input class="form-input" value="{{form.originName}}" data-field="originName" bindinput="setField" /></view>
+    <view class="form-row"><text class="form-label">终点</text><input class="form-input" value="{{form.destName}}" data-field="destName" bindinput="setField" /></view>
+    <view class="map-card"><map class="map-view" latitude="{{form.originLatitude}}" longitude="{{form.originLongitude}}" markers="{{markers}}" show-location bindtap="onMapTap"></map></view>
+    <view class="info-grid">
+      <view class="info-cell"><text class="key">终点纬度</text>{{form.destLatitude || "--"}}</view>
+      <view class="info-cell"><text class="key">终点经度</text>{{form.destLongitude || "--"}}</view>
+    </view>
+    <button class="primary-btn submit-btn" disabled="{{saving}}" bindtap="submit">{{saving ? "保存中" : "保存路线"}}</button>
+  </view>
+</view>

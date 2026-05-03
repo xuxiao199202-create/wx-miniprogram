@@ -1,0 +1,48 @@
+<view class="map-page">
+  <map
+    class="full-map"
+    latitude="{{latitude}}"
+    longitude="{{longitude}}"
+    markers="{{mapMarkers}}"
+    show-location
+    bindtap="onMapTap"
+  ></map>
+
+  <view class="map-search-pill" style="top: {{searchTop}}px;">
+    <picker mode="selector" range="{{['附近', '全网', '全国']}}" bindchange="setScope">
+      <view>{{scopeText}}</view>
+    </picker>
+    <input value="{{keyword}}" placeholder="搜索地点、标记..." bindinput="setKeyword" confirm-type="search" bindconfirm="search" />
+    <button bindtap="search">搜索</button>
+  </view>
+
+  <view class="map-state" wx:if="{{loadingState}}" style="top: {{stateTop}}px;">
+    <empty-state loading="{{loadingState}}" error="{{error}}" bind:retry="search"></empty-state>
+  </view>
+
+  <view class="map-fab-group" style="top: {{fabTop}}px;">
+    <button class="map-fab locate" bindtap="locate">定位</button>
+    <button class="map-fab list" data-route="markerList" bindtap="go">标记<br />列表</button>
+    <button class="map-fab list" data-route="routes" bindtap="go">路线<br />列表</button>
+    <button class="map-fab add" data-route="markerCreate" bindtap="go">新建<br />标记</button>
+  </view>
+
+  <scroll-view wx:if="{{items.length}}" scroll-y class="map-results">
+    <view class="poi-head">
+      <view class="select-dot {{allSelected ? 'active' : ''}}" bindtap="toggleAll"></view>
+      <text>搜索结果 {{selectedIds.length}}/{{items.length}}</text>
+      <button class="primary-mini" disabled="{{saving}}" bindtap="batchAdd">{{batchAddText}}</button>
+      <button class="result-close" bindtap="closeResults">×</button>
+    </view>
+    <view wx:for="{{items}}" wx:key="id" class="poi-row">
+      <view class="select-dot {{item.selected ? 'active' : ''}}" data-id="{{item.id}}" bindtap="toggleItem"></view>
+      <view class="poi-main" data-id="{{item.id}}" bindtap="createFromPoi">
+        <view>
+          <text class="name">{{item.name}}</text>
+          <text class="desc">{{item.address || item.typeName}}</text>
+        </view>
+        <text>选用</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,23 @@
+<view class="plain-screen quote-maker-screen">
+  <top-bar title="每日一签" back="home"></top-bar>
+
+  <view class="quote-hero">
+    <text>销售地推 · 今日能量</text>
+    <text>{{quote.cn}}</text>
+    <text>{{quote.en}}</text>
+  </view>
+
+  <view class="quote-card-panel">
+    <view class="section-title"><text class="label">签图预览</text><text class="link">750×1334</text></view>
+    <view class="preview-shell">
+      <view class="preview-wrap" style="width: {{displayWidth}}px; height: {{displayHeight}}px;">
+        <canvas type="2d" id="quoteCanvas" class="preview-canvas" style="width: {{displayWidth}}px; height: {{displayHeight}}px;"></canvas>
+      </view>
+    </view>
+    <view class="quote-actions">
+      <button class="ghost-btn" bindtap="changeQuote">换一签</button>
+      <button class="primary-btn" loading="{{saving}}" disabled="{{saving}}" bindtap="saveQuote">保存图片</button>
+    </view>
+    <text class="tips">图片会包含日期时间、地理位置、品牌 logo 和二维码。</text>
+  </view>
+</view>

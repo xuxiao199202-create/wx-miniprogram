@@ -1,0 +1,33 @@
+<view class="plain-screen">
+  <top-bar title="附近工作台" back="profile"></top-bar>
+  <view class="search-line">
+    <input value="{{keyword}}" placeholder="搜索附近客户名称、地址" bindinput="setKeyword" confirm-type="search" bindconfirm="search" />
+    <button bindtap="search">搜索</button>
+  </view>
+  <view class="filter-line">
+    <picker class="filter-pill" range="{{modeOptions}}" bindchange="setMode"><view>{{modeText}}</view></picker>
+    <picker class="filter-pill" range="{{radiusOptions}}" bindchange="setRadius"><view>范围</view></picker>
+    <picker class="filter-pill" range="{{tagOptions}}" bindchange="setTag"><view>标签</view></picker>
+    <picker class="filter-pill filter-last" range="{{groupOptions}}" bindchange="setGroup"><view>分组</view></picker>
+  </view>
+  <view class="filter-line">
+    <picker class="filter-pill" range="{{sortOptions}}" bindchange="setSort"><view>{{sortText}}</view></picker>
+  </view>
+
+  <empty-state loading="{{loadingState}}" error="{{error}}" empty="{{!items.length}}" empty-text="附近暂无客户" bind:retry="load">
+    <view class="report-grid nearby-summary">
+      <view wx:for="{{summary}}" wx:key="label"><text>{{item.value}}</text><text>{{item.label}}</text></view>
+    </view>
+    <view class="card-list">
+      <view wx:for="{{items}}" wx:key="id" class="simple-card" data-id="{{item.id}}" data-type="{{item.itemType}}" bindtap="open">
+        <text class="card-icon">近</text>
+        <view>
+          <text class="name">{{item.name}}</text>
+          <text class="desc">{{item.addressText}}</text>
+          <text class="desc">{{item.distanceText}} · {{item.visitText}}</text>
+        </view>
+        <text class="tag">{{item.distanceText}}</text>
+      </view>
+    </view>
+  </empty-state>
+</view>

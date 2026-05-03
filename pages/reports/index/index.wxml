@@ -1,0 +1,51 @@
+<view class="plain-screen">
+  <top-bar title="数据报表" back="profile"></top-bar>
+  <view class="filter-line">
+    <picker class="filter-pill" range="{{periodOptions}}" bindchange="setPeriod">
+      <view>{{periodText}}</view>
+    </picker>
+    <picker class="filter-pill filter-last" range="{{rankingOptions}}" bindchange="setRanking">
+      <view>{{rankingText}}</view>
+    </picker>
+  </view>
+  <empty-state loading="{{loading}}" error="{{error}}" bind:retry="load">
+    <view class="report-grid">
+      <view wx:for="{{cards}}" wx:key="label"><text>{{item.value}}</text><text>{{item.label}}</text></view>
+    </view>
+    <view class="panel">
+      <view class="section-title"><text class="label">趋势概览</text><text class="link">{{periodText}}</text></view>
+      <view class="trend-grid">
+        <view wx:for="{{trendCards}}" wx:key="label">
+          <text>{{item.value}}</text>
+          <text>{{item.label}}</text>
+          <text>{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="panel">
+      <view class="section-title"><text class="label">任务趋势</text></view>
+      <view wx:for="{{taskStats}}" wx:key="label" class="report-row"><text>{{item.label}}</text><text>{{item.value}}</text></view>
+      <text wx:if="{{!taskStats.length}}" class="muted">暂无任务趋势</text>
+    </view>
+    <view class="panel">
+      <view class="section-title"><text class="label">标记趋势</text></view>
+      <view wx:for="{{markerStats}}" wx:key="label" class="report-row"><text>{{item.label}}</text><text>{{item.value}}</text></view>
+      <text wx:if="{{!markerStats.length}}" class="muted">暂无标记趋势</text>
+    </view>
+    <view class="panel">
+      <view class="section-title"><text class="label">拜访趋势</text></view>
+      <view wx:for="{{checkinStats}}" wx:key="label" class="report-row"><text>{{item.label}}</text><text>{{item.value}}</text></view>
+      <text wx:if="{{!checkinStats.length}}" class="muted">暂无拜访趋势</text>
+    </view>
+    <view class="panel">
+      <view class="section-title"><text class="label">任务状态分布</text></view>
+      <view wx:for="{{taskDistribution}}" wx:key="id" class="report-row"><text>{{item.labelText}}</text><text>{{item.countText}}</text></view>
+      <text wx:if="{{!taskDistribution.length}}" class="muted">暂无分布数据</text>
+    </view>
+    <view class="panel">
+      <view class="section-title"><text class="label">人员排行</text><text class="link">{{rankingText}}</text></view>
+      <view wx:for="{{ranking}}" wx:key="id" class="report-row"><text>{{item.nameText}}</text><text>{{item.valueText}}</text></view>
+      <text wx:if="{{!ranking.length}}" class="muted">暂无排行数据</text>
+    </view>
+  </empty-state>
+</view>

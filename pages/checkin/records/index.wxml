@@ -1,0 +1,20 @@
+<view class="plain-screen">
+  <top-bar title="打卡记录" back="checkin"></top-bar>
+  <empty-state loading="{{loading}}" error="{{error}}" empty="{{!records.length}}" empty-text="暂无打卡记录" bind:retry="load">
+    <view class="panel">
+      <view wx:for="{{records}}" wx:key="id" class="record-row" data-id="{{item.id}}" bindtap="open">
+        <text>{{item.timeText}}</text>
+        <text>{{item.typeText}}</text>
+        <text>{{item.addressText}}</text>
+        <text>{{item.remarkText}}</text>
+      </view>
+    </view>
+    <view class="pager-bar">
+      <text>{{pageInfoText}}</text>
+      <view class="pager-actions">
+        <button disabled="{{pageNum <= 1 || loading}}" bindtap="prevPage">上一页</button>
+        <button class="pager-last" disabled="{{!hasMore || loading}}" bindtap="nextPage">下一页</button>
+      </view>
+    </view>
+  </empty-state>
+</view>

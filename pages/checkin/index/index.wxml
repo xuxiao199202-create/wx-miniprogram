@@ -1,0 +1,55 @@
+<view class="plain-screen">
+  <top-bar title="拜访签到" back="home" action-text="记录" bind:action="recordsPage"></top-bar>
+  <empty-state loading="{{loading}}" error="{{error}}" bind:retry="load">
+    <view class="check-card">
+      <view wx:if="{{marker}}" class="mini-customer">
+        <text>{{marker.nameInitial}}</text>
+        <view>
+          <text class="name">{{marker.name}}</text>
+          <text class="desc">{{markerAddressText}}</text>
+        </view>
+      </view>
+      <view class="mode-switch">
+        <button class="{{signinClass}}" data-mode="signin" bindtap="setMode">签到</button>
+        <button class="{{visitClass}}" data-mode="visit" bindtap="setMode">拜访</button>
+        <button class="{{signoutClass}}" data-mode="signout" bindtap="setMode">签退</button>
+      </view>
+      <button class="big-clock radar-clock">
+        <text class="ring"></text>
+        <text class="ring delay"></text>
+        <text class="radar-sweep"></text>
+        <text class="clock-title">{{modeText}}</text>
+        <text class="clock-date">{{todayDateText}}</text>
+      </button>
+      <text class="location-line">{{locationDisplayText}}</text>
+      <text class="summary-line">今日签到 {{signinText}} 次，拜访 {{visitText}} 次</text>
+      <view wx:if="{{modeVisitActive}}" class="task-link-card">
+        <view class="section-title task-title"><text class="label">关联任务</text><text class="link">{{taskCountText}}</text></view>
+        <picker range="{{taskOptions}}" range-key="titleText" value="{{taskPickerIndex}}" bindchange="setTask">
+          <view class="task-picker">
+            <view>
+              <text>{{taskText}}</text>
+              <text>{{taskDesc}}</text>
+            </view>
+            <text>选择 ›</text>
+          </view>
+        </picker>
+      </view>
+      <textarea class="form-textarea" value="{{remark}}" placeholder="填写现场备注" bindinput="setRemark"></textarea>
+      <button class="photo-picker" bindtap="choosePhoto">拍照/选择照片</button>
+      <image wx:if="{{hasPhoto}}" class="photo-preview" src="{{photoPreview}}" mode="aspectFill"></image>
+      <button class="primary-btn" disabled="{{saving}}" bindtap="submit">{{submitText}}</button>
+    </view>
+
+    <view class="panel">
+      <view class="section-title"><text class="label">今日记录</text></view>
+      <view wx:for="{{records}}" wx:key="id" class="record-row">
+        <text>{{item.timeText}}</text>
+        <text>{{item.typeText}}</text>
+        <text>{{item.addressText}}</text>
+        <text>{{item.remarkText}}</text>
+      </view>
+      <text wx:if="{{!records.length}}" class="muted">暂无记录</text>
+    </view>
+  </empty-state>
+</view>

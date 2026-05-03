@@ -1,0 +1,7 @@
+<view class="plain-screen">
+  <top-bar title="关于系统" back="settings"></top-bar>
+  <view class="panel">
+    <view class="section-title"><text class="label">AI+盟助手</text></view>
+    <text class="muted">当前目录为微信小程序原生版本，独立于原 H5 项目，可用微信开发者工具导入。</text>
+  </view>
+</view>

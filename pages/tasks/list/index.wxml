@@ -1,0 +1,74 @@
+<view class="plain-screen task-page">
+  <top-bar title="任务列表" back="home" action-text="{{headActionText}}" bind:action="toggleBatch"></top-bar>
+
+  <view class="search-line">
+    <input value="{{title}}" placeholder="搜索任务标题" bindinput="setTitle" confirm-type="search" bindconfirm="resetAndLoad" />
+    <button bindtap="resetAndLoad">搜索</button>
+  </view>
+
+  <view class="filter-line">
+    <picker range="{{statusTabs}}" range-key="label" bindchange="setStatus"><view class="filter-pill">{{statusText}}</view></picker>
+    <picker range="{{typeOptions}}" range-key="label" bindchange="setType"><view class="filter-pill">{{typeText}}</view></picker>
+    <picker class="filter-last" range="{{priorityOptions}}" range-key="label" bindchange="setPriority"><view class="filter-pill">{{priorityText}}</view></picker>
+  </view>
+
+  <view class="action-grid" wx:if="{{!batchMode}}">
+    <button data-route="taskCreate" bindtap="go"><text class="icon green">＋</text><text>新建</text></button>
+    <button bindtap="toggleBatch"><text class="icon blue">□</text><text>批量</text></button>
+    <button data-route="markerList" bindtap="go"><text class="icon orange">⌖</text><text>选客户</text></button>
+    <button data-route="checkin" bindtap="go"><text class="icon violet">✓</text><text>打卡</text></button>
+  </view>
+
+  <view class="batch-bar" wx:else>
+    <view class="select-dot {{allSelectedClass}}" bindtap="toggleAll"></view>
+    <text>全选 ({{selectedIds.length}}/{{items.length}})</text>
+    <button class="batch-cancel" bindtap="toggleBatch">取消</button>
+  </view>
+
+  <empty-state loading="{{loading}}" error="{{error}}" empty="{{!items.length}}" empty-text="暂无任务" bind:retry="load">
+    <view class="task-list">
+      <view wx:for="{{items}}" wx:key="id" class="task-card {{item.selectedClass}}">
+        <view wx:if="{{batchMode}}" class="select-dot card-select-dot {{item.selectClass}}" data-id="{{item.id}}" bindtap="toggleItem"></view>
+        <view class="task-main {{item.mainClass}}" data-id="{{item.id}}" bindtap="open">
+          <text class="task-avatar {{item.avatarClass}}">✓</text>
+          <view class="task-copy">
+            <view class="task-title-line">
+              <text class="name">{{item.title}}</text>
+              <text class="task-status">{{item.statusText}}</text>
+            </view>
+            <text class="desc">{{item.contentText}}</text>
+            <view class="tag-row">
+              <text class="tag">{{item.typeText}}</text>
+              <text class="tag warn">{{item.priorityText}}</text>
+              <text class="tag">{{item.assignStatusText}}</text>
+            </view>
+            <view class="progress"><view style="width: {{item.progressWidth}};"></view></view>
+          </view>
+        </view>
+        <view class="task-actions" wx:if="{{!batchMode}}">
+          <button data-id="{{item.id}}" bindtap="acceptOne" disabled="{{saving || !item.canAccept}}">接受</button>
+          <button data-id="{{item.id}}" bindtap="completeOne" disabled="{{saving || !item.canComplete}}">完成</button>
+          <button data-id="{{item.id}}" bindtap="rejectOne" disabled="{{saving || !item.canReject}}">拒绝</button>
+          <button data-id="{{item.id}}" bindtap="cancelOne" disabled="{{saving || !item.canCancel}}">取消</button>
+          <button data-id="{{item.id}}" data-route="taskEdit" bindtap="go">编辑</button>
+          <button class="danger" data-id="{{item.id}}" bindtap="removeTasks">删除</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="pager-bar">
+      <text>{{pageInfoText}}</text>
+      <view class="pager-actions">
+        <button disabled="{{pageNum <= 1 || loading}}" bindtap="prevPage">上一页</button>
+        <button class="pager-last" disabled="{{!hasMore || loading}}" bindtap="nextPage">下一页</button>
+      </view>
+    </view>
+  </empty-state>
+
+  <view class="bottom-action-bar" wx:if="{{batchMode}}">
+    <button disabled="{{saving}}" bindtap="batchAccept">接受</button>
+    <button disabled="{{saving}}" bindtap="batchComplete">完成</button>
+    <button disabled="{{saving}}" bindtap="batchCancel">取消</button>
+    <button class="danger bar-last" disabled="{{saving}}" bindtap="removeTasks">删除</button>
+  </view>
+</view>

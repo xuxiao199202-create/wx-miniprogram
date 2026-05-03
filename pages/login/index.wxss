@@ -1,0 +1,58 @@
+.login-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 92rpx 34rpx 40rpx;
+  background:
+    linear-gradient(180deg, rgba(249, 252, 255, .9), rgba(239, 246, 255, .96));
+}
+
+.login-bg {
+  position: absolute;
+  right: -180rpx;
+  top: 0;
+  width: 1120rpx;
+  height: 560rpx;
+  opacity: .62;
+}
+
+.login-hero {
+  position: relative;
+  z-index: 1;
+  min-height: 380rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 42rpx;
+}
+
+.eyebrow {
+  color: #1977ff;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.title {
+  margin-top: 18rpx;
+  color: #14203a;
+  font-size: 50rpx;
+  font-weight: 900;
+  line-height: 1.22;
+}
+
+.subtitle {
+  width: 78%;
+  margin-top: 18rpx;
+  color: #64748b;
+  font-size: 26rpx;
+  line-height: 1.7;
+}
+
+.login-card {
+  position: relative;
+  z-index: 1;
+  padding: 34rpx;
+  border-radius: 34rpx;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 30rpx 70rpx rgba(42, 86, 153, .16);
+}

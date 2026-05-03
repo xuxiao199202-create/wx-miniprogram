@@ -1,0 +1,89 @@
+.route-map .map-view {
+  height: 650rpx;
+}
+
+.route-map {
+  position: relative;
+}
+
+.route-map-status {
+  position: absolute;
+  left: 22rpx;
+  right: 22rpx;
+  bottom: 22rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 999rpx;
+  color: #31516f;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 12rpx 34rpx rgba(56, 86, 145, .12);
+  font-size: 23rpx;
+  font-weight: 900;
+  text-align: center;
+}
+
+.route-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 24rpx;
+}
+
+.route-detail-actions .action-half {
+  width: 48.7%;
+  margin: 0 16rpx 16rpx 0;
+}
+
+.route-detail-actions .action-even {
+  margin-right: 0;
+}
+
+.sequence-list {
+  display: block;
+}
+
+.sequence-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #eef2f8;
+}
+
+.order {
+  width: 50rpx;
+  height: 50rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  border-radius: 50%;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2f8cff, #6f5cff);
+  font-weight: 900;
+}
+
+.sequence-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.sequence-item .name {
+  display: block;
+  overflow: hidden;
+  color: #17233f;
+  font-size: 27rpx;
+  font-weight: 900;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sequence-item .desc {
+  display: block;
+  overflow: hidden;
+  margin-top: 8rpx;
+  color: #7c8aa1;
+  font-size: 23rpx;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

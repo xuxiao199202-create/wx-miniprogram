@@ -1,0 +1,129 @@
+.route-list {
+  display: block;
+}
+
+.route-card {
+  display: block;
+  position: relative;
+  margin-bottom: 22rpx;
+  padding: 26rpx;
+  border: 1rpx solid rgba(232, 239, 255, .95);
+  border-radius: 30rpx;
+  background: rgba(255, 255, 255, .98);
+  box-shadow: 0 18rpx 48rpx rgba(56, 86, 145, .1);
+}
+
+.route-card.selected {
+  outline: 4rpx solid rgba(47, 128, 255, .2);
+}
+
+.route-main {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.route-main-offset {
+  margin-left: 58rpx;
+  width: auto;
+}
+
+.card-select-dot {
+  position: absolute;
+  left: 28rpx;
+  top: 38rpx;
+}
+
+.route-avatar {
+  width: 74rpx;
+  height: 74rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  border-radius: 22rpx;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2474ff, #6f5cff);
+  font-size: 32rpx;
+  font-weight: 900;
+  box-shadow: 0 12rpx 28rpx rgba(45, 117, 255, .22);
+}
+
+.route-title-line {
+  display: flex;
+  align-items: flex-start;
+}
+
+.route-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.route-title-line .name {
+  flex: 1;
+  min-width: 0;
+  display: block;
+  overflow: hidden;
+  color: #17233f;
+  font-size: 28rpx;
+  font-weight: 900;
+  line-height: 1.38;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.route-main .desc {
+  display: block;
+  overflow: hidden;
+  margin-top: 10rpx;
+  color: #7c8aa1;
+  font-size: 23rpx;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.route-status {
+  flex-shrink: 0;
+  max-width: 126rpx;
+  margin-left: 16rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  color: #2474ff;
+  background: #edf5ff;
+  font-size: 21rpx;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.route-actions {
+  display: block;
+  padding-top: 18rpx;
+  margin-top: 18rpx;
+  border-top: 1rpx solid #eef2f8;
+  font-size: 0;
+}
+
+.route-actions button {
+  width: 124rpx;
+  height: 56rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 3% 12rpx 0;
+  border-radius: 999rpx;
+  color: #2474ff;
+  background: #edf5ff;
+  font-size: 22rpx;
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: center;
+  vertical-align: top;
+}
+
+.route-actions .danger {
+  color: #ff4f6d;
+  background: #fff0f3;
+}

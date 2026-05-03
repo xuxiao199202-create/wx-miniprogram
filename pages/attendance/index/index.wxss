@@ -1,0 +1,29 @@
+@import "../../teams/index/index.wxss";
+
+.attendance-editor {
+  max-height: 86vh;
+  overflow: auto;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18rpx;
+}
+
+.locate-btn {
+  margin-bottom: 18rpx;
+}
+
+.attendance-map {
+  width: 100%;
+  height: 360rpx;
+  overflow: hidden;
+  border-radius: 24rpx;
+}
+
+.danger-mini {
+  color: #ff5364;
+  font-size: 24rpx;
+  font-weight: 900;
+}

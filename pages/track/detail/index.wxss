@@ -1,0 +1,79 @@
+@import "../index/index.wxss";
+@import "../../reports/index/index.wxss";
+
+.track-hero-card {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(47, 140, 255, .18), transparent 36%),
+    linear-gradient(180deg, rgba(255, 255, 255, .98), rgba(246, 250, 255, .98));
+}
+
+.track-title {
+  display: block;
+  color: #17233f;
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.track-address {
+  display: block;
+  margin: 12rpx 0 22rpx;
+  color: #7c8aa1;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.detail-grid {
+  margin-bottom: 12rpx;
+}
+
+.track-delete-btn {
+  margin-top: 20rpx;
+}
+
+.track-map {
+  width: 100%;
+  height: 420rpx;
+  overflow: hidden;
+  border-radius: 24rpx;
+}
+
+.point-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #eef2f8;
+}
+
+.point-index {
+  width: 46rpx;
+  height: 46rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 18rpx;
+  border-radius: 16rpx;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1f8cff, #6858ff);
+  font-size: 22rpx;
+  font-weight: 900;
+}
+
+.point-row view {
+  flex: 1;
+  min-width: 0;
+}
+
+.point-row view text {
+  display: block;
+  color: #17233f;
+  font-size: 25rpx;
+  font-weight: 800;
+}
+
+.point-row view text:last-child {
+  margin-top: 8rpx;
+  color: #8a96ad;
+  font-size: 22rpx;
+  font-weight: 400;
+}

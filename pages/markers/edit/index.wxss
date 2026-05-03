@@ -1,0 +1,165 @@
+.coord-grid {
+  margin-top: 20rpx;
+}
+
+.relation-editor {
+  flex: 1;
+  min-width: 0;
+}
+
+.relation-create-row {
+  display: flex;
+  align-items: center;
+}
+
+.relation-create-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.relation-summary {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #70809a;
+  font-size: 22rpx;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.relation-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.relation-create-btn {
+  width: 112rpx;
+  height: 72rpx;
+  margin-left: 14rpx;
+  border-radius: 18rpx;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2474ff, #5f5cff);
+  font-size: 22rpx;
+  font-weight: 900;
+}
+
+.relation-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 14rpx;
+}
+
+.relation-chip {
+  min-width: 112rpx;
+  height: 54rpx;
+  margin: 0 12rpx 12rpx 0;
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  color: #70809a;
+  background: #eef3fb;
+  font-size: 22rpx;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.relation-chip.active {
+  color: #2474ff;
+  background: #eaf2ff;
+  box-shadow: inset 0 0 0 2rpx rgba(36, 116, 255, .18);
+}
+
+.relation-chip.group.active {
+  color: #8d53ff;
+  background: #f3ebff;
+  box-shadow: inset 0 0 0 2rpx rgba(141, 83, 255, .18);
+}
+
+.color-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 14rpx;
+}
+
+.color-chip {
+  height: 56rpx;
+  display: inline-flex;
+  align-items: center;
+  margin: 0 12rpx 12rpx 0;
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  color: #70809a;
+  background: #f3f7ff;
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.color-chip.active {
+  color: #17233f;
+  box-shadow: inset 0 0 0 2rpx rgba(36, 116, 255, .18);
+}
+
+.color-dot {
+  width: 18rpx;
+  height: 18rpx;
+  margin-right: 10rpx;
+  border-radius: 50%;
+}
+
+.ghost-mini-btn {
+  min-width: 112rpx;
+  height: 56rpx;
+  margin-left: 14rpx;
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  color: #2474ff;
+  background: #eef5ff;
+  font-size: 22rpx;
+  font-weight: 900;
+}
+
+.photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.photo-grid button {
+  position: relative;
+  width: 31.8%;
+  height: 190rpx;
+  margin: 0 16rpx 16rpx 0;
+  overflow: hidden;
+  border-radius: 22rpx;
+  background: #edf5ff;
+}
+
+.photo-grid image {
+  width: 100%;
+  height: 100%;
+}
+
+.photo-grid text {
+  position: absolute;
+  right: 10rpx;
+  top: 10rpx;
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #ffffff;
+  background: rgba(20, 32, 58, .72);
+  line-height: 1;
+  text-align: center;
+}
+
+.submit-btn {
+  margin: 24rpx 0 40rpx;
+}
+
+.geo-btn {
+  width: 100%;
+  margin-top: 18rpx;
+}

@@ -1,0 +1,17 @@
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #eef2f8;
+  font-size: 26rpx;
+}
+
+.setting-row text:first-child {
+  flex-shrink: 0;
+  margin-right: 18rpx;
+}
+
+.setting-row text:last-child {
+  color: #7c8aa1;
+  text-align: right;
+}

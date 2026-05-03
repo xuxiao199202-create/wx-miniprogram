@@ -1,0 +1,49 @@
+<view class="school-map-page">
+  <top-bar title="学校地图" back="schools"></top-bar>
+
+  <view class="map-head">
+    <view class="head-chip">{{summary}}</view>
+    <view class="province-row">
+      <button
+        wx:for="{{provinceOptions}}"
+        wx:key="value"
+        class="province-pill {{item.activeClass}}"
+        data-province="{{item.value}}"
+        bindtap="setProvince"
+      >{{item.label}} {{item.count}}</button>
+    </view>
+    <view class="picker-row">
+      <picker class="picker-pill" mode="selector" range="{{districtOptions}}" range-key="label" bindchange="setDistrict">
+        <view>{{districtText}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <map
+    class="school-map"
+    latitude="{{latitude}}"
+    longitude="{{longitude}}"
+    markers="{{markers}}"
+    scale="8"
+    show-location
+    enable-poi="false"
+    enable-3D="false"
+    enable-building="false"
+    enable-overlooking="false"
+    enable-rotate="false"
+    enable-satellite="false"
+    enable-traffic="false"
+    enable-auto-max-overlooking="false"
+    bindmarkertap="onMarkerTap"
+  ></map>
+
+  <view class="school-sheet" wx:if="{{selectedSchool}}">
+    <view class="sheet-icon"><image src="/assets/icons/school.svg" mode="aspectFit"></image></view>
+    <view class="sheet-copy">
+      <text class="sheet-title">{{selectedSchool.name}}</text>
+      <text class="sheet-tags">{{selectedSchool.district}} · {{selectedSchool.stage}}</text>
+      <text class="sheet-address">{{selectedSchool.address}}</text>
+    </view>
+    <button class="sheet-nav" bindtap="openMapApp">导航</button>
+  </view>
+</view>

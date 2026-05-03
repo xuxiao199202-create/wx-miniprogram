@@ -1,0 +1,37 @@
+<view class="plain-screen">
+  <top-bar title="标签管理" back="profile" action-text="新增" bind:action="openCreate"></top-bar>
+  <empty-state loading="{{loading}}" error="{{error}}" empty="{{!tags.length}}" empty-text="暂无标签" bind:retry="load">
+    <view class="panel">
+      <view class="section-title"><text class="label">标签列表</text><text class="link">{{tags.length}} 个标签</text></view>
+      <view class="tag-list">
+        <view wx:for="{{tags}}" wx:key="id" class="tag-card" data-id="{{item.id}}" bindtap="openEdit">
+          <view class="tag-card-head">
+            <text class="tag-badge" style="color: {{item.color}}; background: {{item.color}}22;">{{item.nameText}}</text>
+            <text class="edit-link">编辑</text>
+          </view>
+          <text class="tag-meta">颜色：{{item.color}}</text>
+          <text class="tag-meta">已绑定 {{item.useCount}} 个标记</text>
+          <view class="tag-card-actions">
+            <text class="status-pill">{{item.statusText}}</text>
+            <button class="inline-action" data-id="{{item.id}}" catchtap="toggleStatus">{{item.toggleText}}</button>
+            <button class="inline-action danger-mini" data-id="{{item.id}}" catchtap="deleteTag" disabled="{{!item.canDelete}}">删除</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </empty-state>
+
+  <view class="editor-mask" wx:if="{{showEditor}}">
+    <view class="editor-card">
+      <view class="section-title"><text class="label">{{editorTitle}}</text><text class="link" bindtap="closeEditor">关闭</text></view>
+      <view class="form-row"><text class="form-label">标签名称</text><input class="form-input" value="{{form.name}}" data-field="name" placeholder="请输入标签名称" bindinput="setField" /></view>
+      <view class="color-row">
+        <view wx:for="{{colorOptions}}" wx:key="color" class="color-chip {{item.activeClass}}" data-color="{{item.color}}" bindtap="chooseColor">
+          <text class="color-dot" style="background: {{item.color}};"></text>
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+      <button class="primary-btn" disabled="{{saving}}" bindtap="submit">{{saveText}}</button>
+    </view>
+  </view>
+</view>

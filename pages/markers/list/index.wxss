@@ -1,0 +1,162 @@
+.marker-list {
+  display: block;
+  padding-bottom: 24rpx;
+}
+
+.filter-row {
+  display: flex;
+  margin-bottom: 20rpx;
+}
+
+.filter-pill {
+  flex: 1;
+  min-width: 0;
+  height: 74rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24rpx;
+  color: #6f8098;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 14rpx 34rpx rgba(56, 86, 145, .08);
+  font-size: 24rpx;
+  font-weight: 900;
+}
+
+.filter-pill + .filter-pill {
+  margin-left: 18rpx;
+}
+
+.marker-card {
+  display: block;
+  position: relative;
+  margin-bottom: 22rpx;
+  padding: 26rpx;
+  border: 1rpx solid rgba(232, 239, 255, .95);
+  border-radius: 30rpx;
+  background: rgba(255, 255, 255, .98);
+  box-shadow: 0 18rpx 48rpx rgba(56, 86, 145, .1);
+}
+
+.marker-card.selected {
+  outline: 4rpx solid rgba(47, 128, 255, .2);
+}
+
+.marker-main {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.marker-main-offset {
+  margin-left: 58rpx;
+  width: auto;
+}
+
+.card-select-dot {
+  position: absolute;
+  left: 28rpx;
+  top: 38rpx;
+}
+
+.marker-avatar {
+  width: 74rpx;
+  height: 74rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  border-radius: 22rpx;
+  color: #2474ff;
+  background: #edf5ff;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.marker-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.marker-main .name {
+  display: block;
+  overflow: hidden;
+  color: #17233f;
+  font-size: 28rpx;
+  font-weight: 900;
+  line-height: 1.38;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marker-main .desc {
+  display: block;
+  overflow: hidden;
+  margin-top: 10rpx;
+  color: #7c8aa1;
+  font-size: 23rpx;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marker-type {
+  flex-shrink: 0;
+  max-width: 126rpx;
+  margin-left: 16rpx;
+  overflow: hidden;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  color: #2474ff;
+  background: #edf5ff;
+  font-size: 21rpx;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marker-card .tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 10rpx;
+}
+
+.marker-card .tag-row .tag {
+  margin: 0 10rpx 10rpx 0;
+}
+
+.custom-tag {
+  border: none;
+}
+
+.row-actions {
+  display: block;
+  padding-top: 18rpx;
+  margin-top: 18rpx;
+  border-top: 1rpx solid #eef2f8;
+  font-size: 0;
+}
+
+.row-actions button {
+  width: 124rpx;
+  height: 56rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 4% 12rpx 0;
+  border-radius: 999rpx;
+  color: #2474ff;
+  background: #edf5ff;
+  font-size: 22rpx;
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: center;
+  vertical-align: top;
+}
+
+.row-actions .danger {
+  color: #ff4f6d;
+  background: #fff0f3;
+}

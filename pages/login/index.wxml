@@ -1,0 +1,20 @@
+<view class="login-page">
+  <image class="login-bg" src="/assets/images-optimized/home-hero-campus.jpg" mode="aspectFill"></image>
+  <view class="login-hero">
+    <text class="eyebrow">AI+盟助手</text>
+    <text class="title">高效拓客 · 智能拜访 · 数据驱动</text>
+    <text class="subtitle">使用现有后台账号登录，小程序会复用当前系统全部业务接口。</text>
+  </view>
+
+  <view class="login-card">
+    <view class="form-row">
+      <text class="form-label">账号</text>
+      <input class="form-input" value="{{username}}" data-field="username" placeholder="请输入账号" bindinput="setField" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">密码</text>
+      <input class="form-input" value="{{password}}" password data-field="password" placeholder="请输入密码" bindinput="setField" />
+    </view>
+    <button class="primary-btn" disabled="{{saving}}" bindtap="submit">{{submitText}}</button>
+  </view>
+</view>

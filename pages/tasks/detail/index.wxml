@@ -1,0 +1,48 @@
+<view class="plain-screen">
+  <top-bar title="任务详情" back="tasks" action-text="编辑" bind:action="edit"></top-bar>
+  <empty-state loading="{{loading}}" error="{{error}}" bind:retry="load">
+    <view class="task-hero">
+      <image class="task-hero-bg" src="/assets/images-optimized/task-detail-orbit.jpg" mode="aspectFill"></image>
+      <view>
+        <text class="status">{{task.statusText}}</text>
+        <text class="title">{{task.title}}</text>
+        <text class="content">{{task.contentText}}</text>
+      </view>
+      <text class="progress-num">{{task.progress}}%</text>
+    </view>
+
+    <view class="panel">
+      <view class="progress"><view style="width: {{task.progressWidth}};"></view></view>
+      <view class="info-grid task-info">
+        <view class="info-cell"><text class="key">类型</text>{{task.typeText}}</view>
+        <view class="info-cell"><text class="key">优先级</text>{{task.priorityText}}</view>
+        <view class="info-cell"><text class="key">客户</text>{{task.markerNameText}}</view>
+        <view class="info-cell"><text class="key">负责人</text>{{task.assignText}}</view>
+        <view class="info-cell"><text class="key">接收状态</text>{{task.assignStatusText}}</view>
+        <view class="info-cell"><text class="key">开始时间</text>{{task.startTimeText}}</view>
+        <view class="info-cell"><text class="key">结束时间</text>{{task.endTimeText}}</view>
+      </view>
+      <view class="address-line">
+        <text>{{task.locationText}}</text>
+        <button bindtap="navigation">导航去这里</button>
+      </view>
+    </view>
+
+    <view class="panel">
+      <view class="section-title"><text class="label">执行人员</text></view>
+      <view wx:for="{{assigns}}" wx:key="userId" class="assign-row">
+        <text>{{item.displayName}}</text>
+        <text>{{item.statusText}}</text>
+      </view>
+      <text wx:if="{{!assigns.length}}" class="muted">暂无指派人员</text>
+    </view>
+
+    <view class="detail-actions">
+      <button class="ghost-btn action-half" disabled="{{saving || !task.canAccept}}" bindtap="acceptTask">接受任务</button>
+      <button class="primary-btn action-half action-even" disabled="{{saving || !task.canComplete}}" bindtap="completeTask">完成任务</button>
+      <button class="ghost-btn action-half" disabled="{{saving || !task.canReject}}" bindtap="rejectTask">拒绝任务</button>
+      <button class="ghost-btn action-half action-even" disabled="{{saving || !task.canCancel}}" bindtap="cancelTask">取消任务</button>
+      <button class="danger-btn action-full" disabled="{{saving || !task.canDelete}}" bindtap="removeTask">删除</button>
+    </view>
+  </empty-state>
+</view>

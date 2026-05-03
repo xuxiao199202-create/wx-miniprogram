@@ -1,0 +1,41 @@
+.picker-link {
+  color: #2474ff;
+  font-weight: 900;
+}
+
+.assign-batch {
+  margin-bottom: 20rpx;
+}
+
+.assign-clear-btn {
+  height: 72rpx;
+  margin-bottom: 18rpx;
+  font-size: 24rpx;
+}
+
+.assign-card {
+  align-items: center;
+}
+
+.assign-card .select-dot {
+  margin-right: 18rpx;
+}
+
+.assign-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.assign-main .name {
+  display: block;
+  color: #17233f;
+  font-size: 28rpx;
+  font-weight: 900;
+}
+
+.assign-main .desc {
+  display: block;
+  margin-top: 8rpx;
+  color: #7c8aa1;
+  font-size: 23rpx;
+}

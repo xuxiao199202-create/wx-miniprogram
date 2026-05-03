@@ -1,0 +1,30 @@
+<view class="plain-screen">
+  <top-bar title="分组管理" back="profile" action-text="新增" bind:action="openCreate"></top-bar>
+  <empty-state loading="{{loading}}" error="{{error}}" empty="{{!groups.length}}" empty-text="暂无分组" bind:retry="load">
+    <view class="panel">
+      <view class="section-title"><text class="label">分组列表</text><text class="link">{{groups.length}} 个分组</text></view>
+      <view class="group-list">
+        <view wx:for="{{groups}}" wx:key="id" class="group-card" data-id="{{item.id}}" bindtap="openEdit">
+          <view class="group-card-head">
+            <text class="group-name">{{item.nameText}}</text>
+            <text class="edit-link">编辑</text>
+          </view>
+          <text class="group-meta">已绑定 {{item.useCount}} 个标记</text>
+          <view class="tag-card-actions">
+            <text class="status-pill">{{item.statusText}}</text>
+            <button class="inline-action" data-id="{{item.id}}" catchtap="toggleStatus">{{item.toggleText}}</button>
+            <button class="inline-action danger-mini" data-id="{{item.id}}" catchtap="deleteGroup" disabled="{{!item.canDelete}}">删除</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </empty-state>
+
+  <view class="editor-mask" wx:if="{{showEditor}}">
+    <view class="editor-card">
+      <view class="section-title"><text class="label">{{editorTitle}}</text><text class="link" bindtap="closeEditor">关闭</text></view>
+      <view class="form-row"><text class="form-label">分组名称</text><input class="form-input" value="{{form.name}}" data-field="name" placeholder="请输入分组名称" bindinput="setField" /></view>
+      <button class="primary-btn" disabled="{{saving}}" bindtap="submit">{{saveText}}</button>
+    </view>
+  </view>
+</view>

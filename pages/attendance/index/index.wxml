@@ -1,0 +1,47 @@
+<view class="plain-screen">
+  <top-bar title="考勤区域" back="profile" action-text="新增" bind:action="openCreate"></top-bar>
+  <empty-state loading="{{loading}}" error="{{error}}" empty="{{!areas.length}}" empty-text="暂无考勤区域" bind:retry="load">
+    <view class="panel">
+      <view class="section-title"><text class="label">当前考勤</text><button class="link" disabled="{{checking}}" bindtap="checkNow">{{checkingText}}</button></view>
+      <view class="simple-row"><text>状态</text><text>{{status.statusText}}</text></view>
+      <view class="simple-row"><text>区域</text><text>{{status.areaText}}</text></view>
+      <view class="simple-row"><text>时间</text><text>{{status.timeText}}</text></view>
+    </view>
+    <view class="panel" wx:if="{{activeAreas.length}}">
+      <view class="section-title"><text class="label">活跃考勤区</text></view>
+      <view wx:for="{{activeAreas}}" wx:key="id" class="simple-row"><text>{{item.nameText}}</text><text>{{item.radiusText}}</text></view>
+    </view>
+    <view class="panel" wx:if="{{mapMarkers.length}}">
+      <view class="section-title"><text class="label">考勤圈地图</text></view>
+      <map class="attendance-map" latitude="{{mapLatitude}}" longitude="{{mapLongitude}}" scale="12" markers="{{mapMarkers}}" circles="{{mapCircles}}"></map>
+    </view>
+    <view class="card-list">
+      <view wx:for="{{areas}}" wx:key="id" class="simple-card">
+        <text class="card-icon">勤</text>
+        <view><text class="name">{{item.nameText}}</text><text class="desc">{{item.addressText}}</text><text class="desc">{{item.timeText}}　半径 {{item.radiusText}}</text></view>
+        <button class="mini-edit" data-id="{{item.id}}" bindtap="openEdit">编辑</button>
+        <button class="danger-mini" data-id="{{item.id}}" bindtap="remove">删除</button>
+      </view>
+    </view>
+  </empty-state>
+
+  <view class="editor-mask" wx:if="{{showEditor}}">
+    <view class="editor-card attendance-editor">
+      <view class="section-title"><text class="label">{{editorTitle}}</text><text class="link" bindtap="closeEditor">关闭</text></view>
+      <view class="form-row"><text class="form-label">区域名称</text><input class="form-input" value="{{form.name}}" data-field="name" placeholder="例如：山东校区考勤圈" bindinput="setField" /></view>
+      <view class="form-row"><text class="form-label">区域类型</text><input class="form-input" type="number" value="{{form.type}}" data-field="type" placeholder="1" bindinput="setField" /></view>
+      <view class="form-row"><text class="form-label">地址文字</text><input class="form-input" value="{{form.address}}" data-field="address" placeholder="输入或使用当前位置" bindinput="setField" /></view>
+      <view class="form-row"><text class="form-label">半径米数</text><input class="form-input" type="number" value="{{form.radius}}" data-field="radius" placeholder="500" bindinput="setField" /></view>
+      <view class="form-grid">
+        <view class="form-row"><text class="form-label">开始时间</text><input class="form-input" value="{{form.startTime}}" data-field="startTime" placeholder="09:00" bindinput="setField" /></view>
+        <view class="form-row"><text class="form-label">结束时间</text><input class="form-input" value="{{form.endTime}}" data-field="endTime" placeholder="18:00" bindinput="setField" /></view>
+      </view>
+      <view class="form-grid">
+        <view class="form-row"><text class="form-label">纬度</text><input class="form-input" type="digit" value="{{form.latitude}}" data-field="latitude" placeholder="latitude" bindinput="setField" /></view>
+        <view class="form-row"><text class="form-label">经度</text><input class="form-input" type="digit" value="{{form.longitude}}" data-field="longitude" placeholder="longitude" bindinput="setField" /></view>
+      </view>
+      <button class="ghost-btn locate-btn" bindtap="fillCurrentLocation">使用当前位置</button>
+      <button class="primary-btn" disabled="{{saving}}" bindtap="submitArea">{{savingText}}</button>
+    </view>
+  </view>
+</view>

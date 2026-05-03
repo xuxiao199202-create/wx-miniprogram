@@ -1,0 +1,31 @@
+.assignee-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 16rpx 0 22rpx;
+}
+
+.assignee-list button {
+  max-width: 220rpx;
+  overflow: hidden;
+  margin: 0 14rpx 14rpx 0;
+  padding: 16rpx 22rpx;
+  border-radius: 999rpx;
+  color: #2474ff;
+  background: #edf5ff;
+  font-size: 24rpx;
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assignee-list button.active {
+  color: #20b874;
+  background: #e9fff5;
+  box-shadow: inset 0 0 0 2rpx rgba(32, 199, 122, .28);
+}
+
+.submit-btn {
+  margin: 24rpx 0 40rpx;
+}

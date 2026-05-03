@@ -1,0 +1,10 @@
+<view class="plain-screen">
+  <top-bar title="系统设置" back="profile"></top-bar>
+  <view class="panel">
+    <view wx:for="{{settings}}" wx:key="label" class="setting-row">
+      <text>{{item.label}}</text>
+      <text>{{item.value}}</text>
+    </view>
+  </view>
+  <button class="ghost-btn" bindtap="about">关于系统</button>
+</view>

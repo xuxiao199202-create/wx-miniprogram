@@ -1,0 +1,82 @@
+<view class="plain-screen">
+  <top-bar title="{{isEdit ? '编辑标记' : '创建标记'}}" back="markerList"></top-bar>
+  <empty-state loading="{{loading}}" error="" bind:retry="load">
+    <view class="form-panel">
+      <view class="section-title"><text class="label">位置信息</text><button class="link" bindtap="locateCurrent">{{locating ? "定位中" : "定位当前位置"}}</button></view>
+      <view class="map-card">
+        <map class="map-view" latitude="{{form.latitude}}" longitude="{{form.longitude}}" markers="{{markers}}" show-location bindtap="onMapTap"></map>
+      </view>
+      <view class="info-grid coord-grid">
+        <view class="info-cell"><text class="key">经度</text>{{form.longitude}}</view>
+        <view class="info-cell"><text class="key">纬度</text>{{form.latitude}}</view>
+      </view>
+      <button class="ghost-btn geo-btn" disabled="{{geocoding}}" bindtap="geocodeAddress">{{geocoding ? "解析中" : "用名称/地址智能定位"}}</button>
+    </view>
+
+    <view class="form-panel">
+      <view class="section-title"><text class="label">基本信息</text></view>
+      <view class="form-row"><text class="form-label">标记名称</text><input class="form-input" value="{{form.name}}" data-field="name" placeholder="请输入标记名称" bindinput="setField" /></view>
+      <view class="form-row"><text class="form-label">标记类型</text><picker range="{{typeOptions}}" bindchange="setType"><view class="form-picker">{{form.typeName || "请选择类型"}}</view></picker></view>
+      <view class="form-row"><text class="form-label">联系人</text><input class="form-input" value="{{form.contact}}" data-field="contact" placeholder="请输入联系人" bindinput="setField" /></view>
+      <view class="form-row"><text class="form-label">联系电话</text><input class="form-input" value="{{form.phone}}" data-field="phone" placeholder="请输入电话" bindinput="setField" /></view>
+      <view class="form-row"><text class="form-label">详细地址</text><textarea class="form-textarea" value="{{form.address}}" data-field="address" placeholder="请输入详细地址" bindinput="setField"></textarea></view>
+      <view class="form-row"><text class="form-label">描述</text><textarea class="form-textarea" value="{{form.description}}" data-field="description" placeholder="请输入描述" bindinput="setField"></textarea></view>
+    </view>
+
+    <view class="form-panel">
+      <view class="section-title"><text class="label">标签与分组</text></view>
+      <view class="form-row">
+        <text class="form-label">标签</text>
+        <view class="relation-editor">
+          <view class="relation-create-head">
+            <text class="relation-summary">{{selectedTagNames || "未选择标签"}}</text>
+            <button class="ghost-mini-btn" data-field="showTagCreator" bindtap="toggleCreator">{{showTagCreator ? "收起" : "添加"}}</button>
+          </view>
+          <view wx:if="{{showTagCreator}}">
+            <view class="relation-create-row">
+              <input class="form-input relation-input" value="{{newTagName}}" data-field="newTagName" placeholder="输入标签名" bindinput="setNewField" />
+              <button class="relation-create-btn" bindtap="createTag">新增</button>
+            </view>
+            <view class="color-row">
+              <view wx:for="{{tagColorOptions}}" wx:key="color" class="color-chip {{newTagColor === item.color ? 'active' : ''}}" data-color="{{item.color}}" bindtap="chooseNewTagColor">
+                <text class="color-dot" style="background: {{item.color}};"></text>
+                <text>{{item.label}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="relation-chip-row">
+            <button wx:for="{{allTags}}" wx:key="id" class="relation-chip {{item.selected ? 'active' : ''}}" style="color: {{item.selected ? item.color : '#70809a'}}; background: {{item.selected ? (item.color + '22') : '#eef3fb'}};" data-id="{{item.id}}" bindtap="toggleTag">{{item.displayName}}</button>
+          </view>
+        </view>
+      </view>
+      <view class="form-row">
+        <text class="form-label">分组</text>
+        <view class="relation-editor">
+          <view class="relation-create-head">
+            <text class="relation-summary">{{selectedGroupName || "未选择分组"}}</text>
+            <button class="ghost-mini-btn" data-field="showGroupCreator" bindtap="toggleCreator">{{showGroupCreator ? "收起" : "添加"}}</button>
+          </view>
+          <view wx:if="{{showGroupCreator}}" class="relation-create-row">
+            <input class="form-input relation-input" value="{{newGroupName}}" data-field="newGroupName" placeholder="输入分组名" bindinput="setNewField" />
+            <button class="relation-create-btn" bindtap="createGroup">新增</button>
+          </view>
+          <view class="relation-chip-row">
+            <button wx:for="{{allGroups}}" wx:key="id" class="relation-chip group {{item.selected ? 'active' : ''}}" data-id="{{item.id}}" bindtap="chooseGroup">{{item.displayName}}</button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-panel">
+      <view class="section-title"><text class="label">照片</text><button class="link" bindtap="choosePhotos">上传</button></view>
+      <view class="photo-grid">
+        <button wx:for="{{form.photos}}" wx:key="*this" data-index="{{index}}" bindtap="removePhoto">
+          <image src="{{item}}" mode="aspectFill"></image>
+          <text>×</text>
+        </button>
+      </view>
+    </view>
+
+    <button class="primary-btn submit-btn" disabled="{{saving}}" bindtap="submit">{{saving ? "保存中" : (isEdit ? "保存标记" : "创建标记")}}</button>
+  </empty-state>
+</view>

@@ -1,0 +1,68 @@
+<view class="plain-screen">
+  <top-bar title="标记列表" back="map" action-text="{{headActionText}}" bind:action="toggleBatch"></top-bar>
+
+  <view class="search-line">
+    <input value="{{keyword}}" placeholder="搜索标记名称、地址" bindinput="setKeyword" confirm-type="search" bindconfirm="resetAndLoad" />
+    <button bindtap="resetAndLoad">搜索</button>
+  </view>
+
+  <view class="filter-row">
+    <picker class="filter-pill" range="{{tagFilterOptions}}" bindchange="setTagFilter">
+      <view>{{tagText}}</view>
+    </picker>
+    <picker class="filter-pill" range="{{groupFilterOptions}}" bindchange="setGroupFilter">
+      <view>{{groupText}}</view>
+    </picker>
+  </view>
+
+  <view class="action-grid" wx:if="{{!batchMode}}">
+    <button data-route="markerCreate" bindtap="go"><text class="icon green">＋</text><text>新增</text></button>
+    <button bindtap="toggleBatch"><text class="icon blue">□</text><text>批量</text></button>
+    <button data-route="routePlan" bindtap="go"><text class="icon violet">⇄</text><text>路线</text></button>
+    <button data-route="taskCreate" bindtap="go"><text class="icon orange">✓</text><text>任务</text></button>
+  </view>
+
+  <view class="batch-bar" wx:else>
+    <view class="select-dot {{allSelectedClass}}" bindtap="toggleAll"></view>
+    <text>全选 ({{selectedIds.length}}/{{items.length}})</text>
+    <button class="batch-cancel" bindtap="toggleBatch">取消</button>
+  </view>
+
+  <empty-state loading="{{loading}}" error="{{error}}" empty="{{!items.length}}" empty-text="暂无标记点" bind:retry="load">
+    <view class="marker-list">
+      <view wx:for="{{items}}" wx:key="id" class="marker-card {{item.selectedClass}}">
+        <view wx:if="{{batchMode}}" class="select-dot card-select-dot {{item.selectClass}}" data-id="{{item.id}}" bindtap="toggleItem"></view>
+        <view class="marker-main {{item.mainClass}}" data-id="{{item.id}}" bindtap="open">
+          <text class="marker-avatar">客</text>
+          <view class="marker-copy">
+            <text class="name">{{item.name}}</text>
+            <text class="desc">{{item.addressText}}</text>
+            <view class="tag-row">
+              <text class="tag">{{item.typeText}}</text>
+              <text wx:for="{{item.tagItems}}" wx:key="name" class="tag custom-tag" style="color: {{item.color}}; background: {{item.color}}22;">{{item.name}}</text>
+              <text class="tag warn" wx:if="{{item.groupText}}">{{item.groupText}}</text>
+            </view>
+          </view>
+          <text class="marker-type">{{item.typeText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="pager-bar">
+      <text>{{pageInfoText}}</text>
+      <view class="pager-actions">
+        <button disabled="{{pageNum <= 1 || loading}}" bindtap="prevPage">上一页</button>
+        <button class="pager-last" disabled="{{!hasMore || loading}}" bindtap="nextPage">下一页</button>
+      </view>
+    </view>
+  </empty-state>
+
+  <view class="bottom-action-bar" wx:if="{{batchMode}}">
+    <button data-route="routePlan" bindtap="go">规划路线</button>
+    <button data-route="taskCreate" bindtap="go">建任务</button>
+    <button bindtap="batchSetTags">标签</button>
+    <button bindtap="batchSetGroup">分组</button>
+    <button class="danger" disabled="{{saving}}" bindtap="removeSelected">删除</button>
+    <button class="bar-last" bindtap="toggleBatch">完成</button>
+  </view>
+</view>

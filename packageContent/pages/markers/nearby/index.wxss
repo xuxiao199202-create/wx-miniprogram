@@ -1,0 +1,5 @@
+@import "../../../../pages/markers/groups/index.wxss";
+
+.nearby-summary {
+  margin-bottom: 24rpx;
+}

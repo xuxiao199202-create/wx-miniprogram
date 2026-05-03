@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#d9f4ff"/>
+      <stop offset="0.42" stop-color="#f5e0bb"/>
+      <stop offset="0.72" stop-color="#9fc7df"/>
+      <stop offset="1" stop-color="#526b82"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" x2="1">
+      <stop offset="0" stop-color="#eff9fb"/>
+      <stop offset="1" stop-color="#9fb7bf"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="520" fill="url(#sky)"/>
+  <circle cx="760" cy="132" r="62" fill="#fff0b5" opacity=".62" filter="url(#soft)"/>
+  <path d="M0 372 C180 324 278 394 452 346 C626 298 760 330 920 286 C1044 252 1136 292 1200 270 L1200 520 L0 520 Z" fill="#537283" opacity=".34"/>
+  <path d="M690 250 C816 202 1002 214 1200 166 L1200 520 L690 520 Z" fill="#334b5f" opacity=".3"/>
+  <g opacity=".92">
+    <rect x="244" y="96" width="218" height="424" rx="4" fill="#eaf4f6"/>
+    <rect x="462" y="52" width="196" height="468" rx="4" fill="#d7e5e7"/>
+    <rect x="638" y="132" width="118" height="388" rx="3" fill="#b8cdd2"/>
+    <rect x="282" y="128" width="74" height="108" fill="url(#glass)" opacity=".84"/>
+    <rect x="374" y="128" width="56" height="108" fill="url(#glass)" opacity=".68"/>
+    <rect x="492" y="90" width="116" height="128" fill="url(#glass)" opacity=".9"/>
+    <rect x="492" y="248" width="58" height="96" fill="#fff7d6" opacity=".88"/>
+    <rect x="578" y="248" width="52" height="96" fill="url(#glass)" opacity=".76"/>
+    <rect x="672" y="174" width="48" height="78" fill="#fff8d9" opacity=".76"/>
+    <rect x="312" y="286" width="86" height="234" fill="#d3e4e7"/>
+  </g>
+  <path d="M756 342 C812 284 894 306 918 376 C952 322 1038 322 1078 392 C1118 374 1166 392 1200 424 L1200 520 L736 520 Z" fill="#24394c" opacity=".58"/>
+  <g opacity=".72" fill="none" stroke="#24394c" stroke-width="10" stroke-linecap="round">
+    <path d="M926 398 C898 344 910 294 944 248"/>
+    <path d="M940 296 C988 262 1034 244 1084 230"/>
+    <path d="M946 330 C1004 316 1064 326 1126 354"/>
+    <path d="M906 358 C864 348 826 358 788 388"/>
+  </g>
+  <rect width="1200" height="520" fill="#eaf8ff" opacity=".14"/>
+</svg>

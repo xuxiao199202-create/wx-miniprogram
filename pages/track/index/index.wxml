@@ -1,0 +1,29 @@
+<view class="plain-screen">
+  <top-bar title="轨迹记录" back="profile" action-text="上传" bind:action="uploadBufferedTracks"></top-bar>
+  <empty-state loading="{{loading}}" error="{{error}}" empty="{{!tracks.length}}" empty-text="暂无轨迹记录" bind:retry="load">
+    <view class="report-grid">
+      <view wx:for="{{cards}}" wx:key="label"><text>{{item.value}}</text><text>{{item.label}}</text></view>
+    </view>
+    <view class="panel">
+      <view class="section-title"><text class="label">最新位置</text></view>
+      <view class="simple-row"><text>时间</text><text>{{latest.timeText}}</text></view>
+      <view class="simple-row"><text>地址</text><text>{{latest.addressText}}</text></view>
+      <view class="simple-row"><text>坐标</text><text>{{latest.coordinateText}}</text></view>
+      <view class="track-actions">
+        <button class="primary-btn" disabled="{{uploading}}" bindtap="toggleRecorder">{{recordText}}</button>
+        <button class="ghost-btn" disabled="{{uploading}}" bindtap="uploadCurrentPoint">{{uploadText}}</button>
+      </view>
+      <view class="track-hint">采样间隔 {{sampleIntervalText}}，待上传 {{bufferCount}} 个点。停止采样后会自动批量上传。</view>
+    </view>
+    <view class="panel">
+      <view class="section-title"><text class="label">轨迹列表</text></view>
+      <view wx:for="{{tracks}}" wx:key="id" class="simple-row track-row" data-id="{{item.id}}" bindtap="openDetail">
+        <view>
+          <text>{{item.timeText}}</text>
+          <text>{{item.addressText}}</text>
+        </view>
+        <text>{{item.distanceText}} · {{item.durationText}}</text>
+      </view>
+    </view>
+  </empty-state>
+</view>
